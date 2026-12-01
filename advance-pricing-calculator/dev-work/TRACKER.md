@@ -18,7 +18,7 @@ Created: 2026-11-27 · Scope asked by user: **features + competitor comparison M
 5. **Order:** BUG-01 first (security), then Phase A foundation (FEAT-01 + FEAT-02), then the rest in §4 order. One item at a time, verify on every surface in §3, mark `[x]` with evidence.
 6. **Rules:** headed browser only · evidence for every PASS · restore settings after tests · fix everywhere the component renders · **existing products must keep working exactly as today with zero re-setup** · restrained WP-admin UI (4px radius, no flashy pills) · no md/test/"Claude" in plugin folder · full rules: `~/.claude/skills/wp-plugin-perfect/references/rules.md`.
 
-> Status of this file: **Phase 1 (code) + Phase 3 (competitors) done. Phase 2 live baseline audit NOT run yet** (user asked for MD only). Every "Live" cell is "not tested". BUG-01 is a code finding that still needs a live repro before fixing.
+> Status of this file: **Phase 1 (code) + Phase 3 (competitors) done. Phase 2 live baseline started 2026-12-01** on a throwaway WooCommerce store in the cloud agent (WooCommerce 11.3.1, Storefront, plugin 1.1.1). This was **not** `localhost/Tech4`. The local XAMPP copy was not edited. Shop/product/cart were exercised in Chrome. Admin menus were only opened, not feature-tested. Variable products, block checkout, and the 30 feature items are still open.
 
 ## 1. Summary
 
@@ -212,6 +212,14 @@ Global settings: **none** (no options in `wp_options`). Shortcode: `[pricing_cal
 | Date | ID | Surface | Result | Evidence | Note |
 |---|---|---|---|---|---|
 | 2026-11-27 | — | — | not started | — | Live baseline (phase 2) not run; MD only per user |
+| 2026-12-01 | baseline | 9 simple types, product page | PASS form renders | Chrome on throwaway store | weight, area, length, volume, incremental length, box tiles, area L×W, room walls, volume L×W×H all show the measurement table |
+| 2026-12-01 | baseline | product page, no price range | FAIL blank price | length input `8`, `#set_price` became `0`, Price row stayed empty, cart stayed empty | Live price comes from `_pc_product_price_ranges` or `_pc_minimum_price`, not the WooCommerce regular price |
+| 2026-12-01 | baseline | product + classic cart, range $5 from 1–500 | PASS honest price | weight 4 kg → cart $20; area 10 → cart $50; length 8 ft → page and cart $40; area L×W 12×10 → page $600; walls 12×8 → page $480 | Header cart matched the page price on these adds |
+| 2026-12-01 | baseline | box tiles | PASS with different maths | 20×10 inputs showed 210 sqft and $1,260 | Uses box area × per-sqft ($6), not the $5 range row |
+| 2026-12-01 | GAP-07 | shop loop | confirmed | 9 products, price HTML empty, button is "Read more" | `pc_change_product_price_display_shop` filter is still commented out |
+| 2026-12-01 | BUG-01 | length add to cart | tamper did not stick | page showed $40, hidden `get_price` set to `0.01` before submit, header cart stayed **$40.00** (1 item) | Current `add_cart_item` rebuilds price with `APC_Price_Engine` and does not trust the browser value. The older note in §4 (front.php trusts `get_price`) is stale. Still not checked on variable products or checkout. |
+| 2026-12-01 | UI | area L×W and room walls | labels missing | inputs rendered with no "Length"/"Width" text when field meta is empty | |
+| 2026-12-01 | admin | wp-admin menu | present, not tested | menu **Price Calculators → Calculators / Add new calculator**; product tabs include Measurement, Calculator display, Extra charges | FEAT items in §4 are not marked done. The menu existing is not the same as acceptance. |
 
 ## 6. Competitor comparison
 
