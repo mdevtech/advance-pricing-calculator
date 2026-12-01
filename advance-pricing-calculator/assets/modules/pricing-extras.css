@@ -1,0 +1,23 @@
+/* Minimum charge / setup fee lines under the calculator total. */
+.apc-extras {
+	margin: 0.5em 0 1em;
+	font-size: 0.875em;
+	line-height: 1.5;
+}
+
+.apc-extras[hidden],
+.apc-extras__line[hidden] {
+	display: none;
+}
+
+.apc-extras__line {
+	margin: 0;
+}
+
+.apc-extras__total {
+	font-weight: 600;
+}
+
+.apc-calculator .apc-extras {
+	margin-bottom: 0;
+}

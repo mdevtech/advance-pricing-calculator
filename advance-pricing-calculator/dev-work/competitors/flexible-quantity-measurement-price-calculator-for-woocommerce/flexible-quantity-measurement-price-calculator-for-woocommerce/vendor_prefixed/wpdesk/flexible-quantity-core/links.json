@@ -1,0 +1,34 @@
+{
+	"pl_PL": {
+		"url.docs.template.selection": "https://wpdesk.pl/sk/flexible-quantity-docs-general-pl/",
+		"url.docs.template.basic": "https://wpdesk.pl/sk/flexible-quantity-docs-general-pl/#ustawienia-produktu",
+		"url.docs.template.dimensions": "https://wpdesk.pl/sk/flexible-quantity-docs-general-pl/#zaawansowane-ustawienia-kalkulatora-jednostek",
+		"url.docs.template.pricing_table": "https://wpdesk.pl/sk/flexible-quantity-docs-general-pl/#tabela-cen",
+		"url.docs.template.shipping_table": "https://wpdesk.pl/sk/flexible-quantity-docs-general-pl/#tabela-klas-wysylkowych",
+		"url.docs.custom_units": "https://wpdesk.pl/sk/flexible-quantity-docs-general-pl/#dodanie-wlasnej-jednostki-do-kalkulatora",
+		"url.pro.template.dimensions": "https://wpdesk.pl/sk/flexible-quantity-go-pro-pl",
+		"url.pro.template.pricing_table": "https://wpdesk.pl/sk/flexible-quantity-go-pro-pl-pt",
+		"url.pro.template.shipping_table": "https://wpdesk.pl/sk/flexible-quantity-go-pro-pl-st",
+		"url.pro.custom_units": "https://wpdesk.pl/sk/flexible-quantity-go-pro-pl-cu",
+		"url.support.free": "https://wordpress.org/support/plugin/flexible-quantity-measurement-price-calculator-for-woocommerce/",
+		"url.support.pro": "https://www.wpdesk.pl/sk/flexible-quantity-support-pro-pl",
+		"url.feature-request": "https://www.wpdesk.pl/sk/flexible-quantity-rf-pl",
+		"url.pro.template.basic_settings": "https://www.wpdesk.pl/sk/flexible-quantity-support-bs-pl/"
+	},
+	"en": {
+		"url.docs.template.selection": "https://wpdesk.net/sk/flexible-quantity-docs-general-en/",
+		"url.docs.template.basic": "https://wpdesk.net/sk/flexible-quantity-docs-general-en/#product_settings",
+		"url.docs.template.dimensions": "https://wpdesk.net/sk/flexible-quantity-docs-general-en/#advanced_calculator_settings",
+		"url.docs.template.pricing_table": "https://wpdesk.net/sk/flexible-quantity-docs-general-en/#pricing_table",
+		"url.docs.template.shipping_table": "https://wpdesk.net/sk/flexible-quantity-docs-general-en/#shipping_class_table",
+		"url.docs.custom_units": "https://wpdesk.net/sk/flexible-quantity-docs-general-en/#Adding_custom_units",
+		"url.pro.template.dimensions": "https://wpdesk.net/sk/flexible-quantity-go-pro-en-ud",
+		"url.pro.template.pricing_table": "https://wpdesk.net/sk/flexible-quantity-go-pro-en-pt",
+		"url.pro.template.shipping_table": "https://wpdesk.net/sk/flexible-quantity-go-pro-en-st",
+		"url.pro.custom_units": "https://wpdesk.net/sk/flexible-quantity-go-pro-en-cu",
+		"url.support.free": "https://wordpress.org/support/plugin/flexible-quantity-measurement-price-calculator-for-woocommerce/",
+		"url.support.pro": "https://wpdesk.net/sk/flexible-quantity-support-pro-en",
+		"url.feature-request": "https://wpdesk.net/sk/flexible-quantity-rf-en",
+		"url.pro.template.basic_settings": "https://wpdesk.net/sk/flexible-quantity-support-bs-en/"
+	}
+}

@@ -1,0 +1,752 @@
+/*
+ * Calculator design presets (FEAT-07), tier display (FEAT-08), slider (FEAT-10) and stepper (FEAT-11).
+ * Loaded only when a product uses something other than the defaults. CSS variables only.
+ * Tokens: --apc-primary, --apc-primary-text, --apc-surface, --apc-header-bg, --apc-border, --apc-total-color.
+ */
+
+/* ---------- Colour schemes ---------- */
+.apc-scheme-neutral,
+.apc-calculator.apc-scheme-neutral {
+	--apc-primary: #1d2327;
+	--apc-primary-text: #fff;
+	--apc-header-bg: #f6f7f7;
+	--apc-border: #dcdcde;
+	--apc-total-color: #1d2327;
+	--apc-accent-dark: #f0f0f1;
+}
+
+.apc-scheme-blue,
+.apc-calculator.apc-scheme-blue {
+	--apc-primary: #2271b1;
+	--apc-primary-text: #fff;
+	--apc-header-bg: #f0f6fc;
+	--apc-border: #c5d9ed;
+	--apc-total-color: #135e96;
+	--apc-accent-dark: #72aee6;
+}
+
+.apc-scheme-green,
+.apc-calculator.apc-scheme-green {
+	--apc-primary: #00733a;
+	--apc-primary-text: #fff;
+	--apc-header-bg: #edfaef;
+	--apc-border: #b8e6bf;
+	--apc-total-color: #00733a;
+	--apc-accent-dark: #68de7c;
+}
+
+.apc-scheme-red,
+.apc-calculator.apc-scheme-red {
+	--apc-primary: #b32d2e;
+	--apc-primary-text: #fff;
+	--apc-header-bg: #fcf0f1;
+	--apc-border: #f1c4c5;
+	--apc-total-color: #b32d2e;
+	--apc-accent-dark: #ff8085;
+}
+
+.apc-scheme-purple,
+.apc-calculator.apc-scheme-purple {
+	--apc-primary: #6b3fa0;
+	--apc-primary-text: #fff;
+	--apc-header-bg: #f5f0fb;
+	--apc-border: #d9c8ef;
+	--apc-total-color: #6b3fa0;
+	--apc-accent-dark: #c9a8f5;
+}
+
+.apc-scheme-orange,
+.apc-calculator.apc-scheme-orange {
+	--apc-primary: #a84b00;
+	--apc-primary-text: #fff;
+	--apc-header-bg: #fcf3ea;
+	--apc-border: #f0cfac;
+	--apc-total-color: #a84b00;
+	--apc-accent-dark: #f5a35c;
+}
+
+/* ---------- Layout tokens ---------- */
+.apc-design,
+.apc-calculator.apc-design {
+	--apc-surface: #fff;
+	--apc-text: #1d2327;
+	--apc-muted: #50575e;
+	--apc-input-bg: #fff;
+	--apc-focus: var(--apc-primary);
+	--apc-active: var(--apc-primary);
+	--apc-active-text: var(--apc-primary-text);
+	--apc-error-color: #b32d2e;
+	--apc-pad: 16px;
+}
+
+.apc-layout-dark,
+.apc-calculator.apc-layout-dark {
+	--apc-surface: #1d2327;
+	--apc-text: #f0f0f1;
+	--apc-muted: #c3c4c7;
+	--apc-input-bg: #2c3338;
+	--apc-header-bg: #2c3338;
+	--apc-border: #50575e;
+	--apc-total-color: var(--apc-accent-dark);
+	--apc-focus: var(--apc-accent-dark);
+	--apc-active: var(--apc-accent-dark);
+	--apc-active-text: #1d2327;
+	--apc-error-color: #ff8085;
+}
+
+@media (max-width: 480px) {
+	.apc-design,
+	.apc-calculator.apc-design {
+		--apc-pad: 14px;
+	}
+}
+
+/* ---------- Add to cart button (both calculator kinds) ---------- */
+body.apc-design form.cart .single_add_to_cart_button,
+body.apc-design form.cart .single_add_to_cart_button:hover,
+body.apc-design form.cart .single_add_to_cart_button:focus {
+	border-color: var(--apc-primary);
+	border-radius: 4px;
+	background-color: var(--apc-primary);
+	color: var(--apc-primary-text);
+}
+
+body.apc-design form.cart .single_add_to_cart_button:hover {
+	filter: brightness(0.9);
+}
+
+body.apc-design form.cart .single_add_to_cart_button:focus-visible {
+	outline: 2px solid var(--apc-primary);
+	outline-offset: 2px;
+}
+
+/* ---------- Formula calculator box ---------- */
+.apc-calculator.apc-design {
+	padding: var(--apc-pad);
+	border-color: var(--apc-border);
+	background: var(--apc-surface);
+	color: var(--apc-text);
+}
+
+.apc-calculator.apc-layout-minimal {
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.apc-calculator.apc-design .apc-field__label,
+.apc-calculator.apc-design .apc-field__ends,
+.apc-calculator.apc-design .apc-input__unit,
+.apc-calculator.apc-design .apc-calculator__total-label {
+	color: var(--apc-muted);
+	opacity: 1;
+}
+
+.apc-calculator.apc-design .apc-field__check {
+	color: var(--apc-text);
+}
+
+.apc-calculator.apc-design .apc-input input,
+.apc-calculator.apc-design .apc-field select {
+	border: 1px solid var(--apc-border);
+	background-color: var(--apc-input-bg);
+	color: var(--apc-text);
+	box-shadow: none;
+}
+
+.apc-calculator.apc-design .apc-field select option {
+	background-color: var(--apc-input-bg);
+	color: var(--apc-text);
+}
+
+.apc-calculator.apc-design input:focus-visible,
+.apc-calculator.apc-design select:focus-visible {
+	outline: 2px solid var(--apc-focus);
+	outline-offset: 1px;
+}
+
+.apc-calculator.apc-design .apc-range,
+.apc-calculator.apc-design input[type="checkbox"] {
+	accent-color: var(--apc-active);
+}
+
+.apc-calculator.apc-design .apc-calculator__total {
+	border-top-color: var(--apc-border);
+}
+
+.apc-calculator.apc-design .apc-calculator__total-price {
+	color: var(--apc-total-color);
+}
+
+.apc-calculator.apc-design .apc-calculator__error,
+.apc-calculator.apc-design .apc-field__req {
+	color: var(--apc-error-color);
+}
+
+/* Split panel: inputs on top, coloured total band at the bottom. */
+.apc-calculator.apc-layout-split {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.apc-calculator.apc-layout-split .apc-calculator__error {
+	order: 98;
+	margin: 0 0 12px;
+}
+
+.apc-calculator.apc-layout-split .apc-calculator__total {
+	order: 99;
+	margin: 4px calc(var(--apc-pad) * -1) calc(var(--apc-pad) * -1);
+	padding: 14px var(--apc-pad);
+	border-top: 0;
+	background: var(--apc-primary);
+	color: var(--apc-primary-text);
+}
+
+.apc-calculator.apc-layout-split .apc-calculator__total-label,
+.apc-calculator.apc-layout-split .apc-calculator__total-price {
+	color: var(--apc-primary-text);
+}
+
+/* ---------- Classic Measurement products (simple + variable) ---------- */
+/* The legacy table is laid out as a card: input rows = label above the box, result rows = label left, value right. */
+body.apc-design .pc-container {
+	box-sizing: border-box;
+	margin: 0 0 1.25em !important;
+	padding: var(--apc-pad) !important;
+	border: 1px solid var(--apc-border);
+	border-radius: 4px;
+	background: var(--apc-surface);
+	color: var(--apc-text);
+	line-height: 1.4;
+}
+
+body.apc-layout-minimal .pc-container {
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Variable product before an option is chosen: no empty card. */
+body.apc-design .pc-container:has(> #variable_product_table[style*="none"]):not(:has(> .min_max_error_message[style*="block"])) {
+	display: none;
+}
+
+body.apc-design .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+	background: transparent;
+}
+
+/* tbody fills the table also when the variable script shows the table as flex. */
+body.apc-design .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody {
+	display: block;
+	flex: 1 1 100%;
+	width: 100%;
+}
+
+body.apc-design .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 0;
+	border: 0;
+	background: transparent;
+}
+
+/* Rows that only hold hidden min / max values. */
+body.apc-design .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr:not(:has(> td)) {
+	display: none;
+}
+
+body.apc-design .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr > td {
+	display: block;
+	width: auto;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+}
+
+/* Input rows: label above a full width box. */
+body.apc-design .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr:has(.pc_calculator_item_input) {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+}
+
+body.apc-design .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr:has(.pc_calculator_item_input) > td {
+	width: 100%;
+}
+
+body.apc-design .pc-container .pc-form-group {
+	margin: 0;
+}
+
+body.apc-design .pc-container label {
+	margin: 0;
+	color: var(--apc-muted);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+body.apc-design .pc-container .pc-form-control {
+	box-sizing: border-box;
+	height: auto;
+	min-height: 2.6em;
+	padding: 0.5em 0.75em;
+	border: 1px solid var(--apc-border);
+	border-radius: 4px;
+	background-color: var(--apc-input-bg);
+	box-shadow: none;
+	color: var(--apc-text);
+	font: inherit;
+}
+
+/* The legacy stylesheet sets these with !important. */
+body.apc-design .pc-container input.pc_calculator_item_input,
+body.apc-design .pc-container select.pc_calculator_item_input {
+	margin-bottom: 0 !important;
+	padding: 0.5em 0.75em !important;
+	border: 1px solid var(--apc-border) !important;
+}
+
+body.apc-design .pc-container input.pc-form-control {
+	width: 100%;
+	max-width: 100%;
+}
+
+body.apc-design .pc-container .price_fractional_div {
+	display: flex;
+	align-items: stretch;
+	gap: 8px;
+}
+
+body.apc-design .pc-container .price_fractional_div > input.pc-form-control {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+}
+
+body.apc-design .pc-container .price_fractional_div > select.pc-form-control {
+	flex: 0 1 auto;
+	width: auto;
+}
+
+body.apc-design .pc-container .pc-form-control::placeholder {
+	color: var(--apc-muted);
+	opacity: 1;
+}
+
+body.apc-design .pc-container .pc-form-control:focus {
+	border-color: var(--apc-focus) !important;
+	outline: 2px solid var(--apc-focus);
+	outline-offset: -1px;
+	box-shadow: none;
+}
+
+body.apc-design .pc-container td.price_calculation {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Total row. */
+body.apc-design .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr:last-child {
+	margin-top: 4px;
+	padding-top: 12px;
+	border-top: 1px solid var(--apc-border);
+}
+
+body.apc-design .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr:last-child > td.price_calculation {
+	color: var(--apc-total-color);
+	font-size: 1.375em;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+body.apc-design .pc-container .min_max_error_message,
+body.apc-design .min_max_error_message {
+	margin: 0 0 8px;
+	color: var(--apc-error-color);
+	font-size: 13px;
+}
+
+/* Split panel: inputs on top, coloured total band at the bottom (notes after the table move above it). */
+body.apc-layout-split .pc-container {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: var(--apc-pad) 0 0 !important;
+}
+
+body.apc-layout-split .pc-container > .pc-table ~ * {
+	order: -1;
+}
+
+body.apc-layout-split .pc-container > p {
+	padding: 0 var(--apc-pad);
+}
+
+body.apc-layout-split .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr {
+	padding-inline: var(--apc-pad);
+}
+
+body.apc-layout-split .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr:last-child {
+	margin-top: 8px;
+	padding-top: 14px;
+	padding-bottom: 14px;
+	border-top: 0;
+	background: var(--apc-primary);
+	color: var(--apc-primary-text);
+}
+
+body.apc-layout-split .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr:last-child label,
+body.apc-layout-split .pc-container .pc-table:is(#pc_product_type_table, #variable_product_table) > tbody > tr:last-child > td.price_calculation {
+	color: var(--apc-primary-text);
+}
+
+/* ---------- Tier display ---------- */
+.apc-tiers {
+	box-sizing: border-box;
+	clear: both;
+	margin: 0 0 1.25em;
+	padding: 14px 16px;
+	border: 1px solid var(--apc-border, rgba(127, 127, 127, 0.28));
+	border-radius: 4px;
+	background: var(--apc-surface, transparent);
+	color: var(--apc-text, currentColor);
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+/* Simple Measurement form is a wrapping flex row: the tiers take a full line. */
+.pc_add_to_cart_form > .apc-tiers {
+	flex: 0 0 100%;
+	width: 100%;
+	margin: 0;
+}
+
+.apc-tiers *,
+.apc-tiers *::before,
+.apc-tiers *::after {
+	box-sizing: border-box;
+}
+
+.apc-tiers__title {
+	margin: 0 0 10px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.apc-tiers del {
+	opacity: 0.7;
+}
+
+.apc-tiers ins {
+	background: transparent;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.apc-tier__per {
+	opacity: 0.75;
+	font-size: 0.875em;
+}
+
+.apc-tiers__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* List (ladder). */
+.apc-tiers--list .apc-tier {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 4px;
+	border-inline-start: 3px solid transparent;
+}
+
+.apc-tiers--list .apc-tier + .apc-tier {
+	margin-top: 2px;
+}
+
+.apc-tiers--list .apc-tier__price {
+	text-align: end;
+	white-space: nowrap;
+}
+
+.apc-tier__mark {
+	display: inline-block;
+	flex: none;
+	width: 14px;
+	height: 14px;
+	border: 2px solid var(--apc-border, rgba(127, 127, 127, 0.6));
+	border-radius: 50%;
+	vertical-align: middle;
+}
+
+.apc-tiers--list .apc-tier.is-active {
+	border-inline-start-color: var(--apc-active, var(--apc-primary, currentColor));
+	background: var(--apc-header-bg, rgba(127, 127, 127, 0.1));
+}
+
+.apc-tier.is-active .apc-tier__mark {
+	border-color: var(--apc-active, var(--apc-primary, currentColor));
+	background: var(--apc-active, var(--apc-primary, currentColor));
+	box-shadow: inset 0 0 0 2px var(--apc-surface, #fff);
+}
+
+/* Stepped buttons. */
+.apc-tiers--stepped .apc-tiers__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+	gap: 8px;
+}
+
+.apc-tiers--stepped .apc-tier {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 10px 8px;
+	border: 1px solid var(--apc-border, rgba(127, 127, 127, 0.28));
+	border-radius: 4px;
+	text-align: center;
+}
+
+.apc-tiers--stepped .apc-tier__range {
+	font-size: 13px;
+	opacity: 0.85;
+}
+
+.apc-tiers--stepped .apc-tier.is-active {
+	border-color: var(--apc-active, var(--apc-primary, currentColor));
+	background: var(--apc-active, var(--apc-primary, currentColor));
+	color: var(--apc-active-text, var(--apc-primary-text, #fff));
+}
+
+.apc-tiers--stepped .apc-tier.is-active .apc-tier__range,
+.apc-tiers--stepped .apc-tier.is-active del,
+.apc-tiers--stepped .apc-tier.is-active .apc-tier__per {
+	opacity: 1;
+}
+
+/* Table (regular vs sale). */
+.apc-tiers__table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+	background: transparent;
+	font-size: 14px;
+}
+
+/* Doubled class: beats theme zebra / header backgrounds (e.g. Storefront). */
+.apc-tiers .apc-tiers__table.apc-tiers__table tr > th,
+.apc-tiers .apc-tiers__table.apc-tiers__table tr > td {
+	padding: 8px;
+	border: 0;
+	border-bottom: 1px solid var(--apc-border, rgba(127, 127, 127, 0.28));
+	background: transparent;
+	color: inherit;
+	text-align: start;
+	vertical-align: middle;
+}
+
+.apc-tiers .apc-tiers__table.apc-tiers__table thead th {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.apc-tiers .apc-tiers__table.apc-tiers__table tbody th {
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.apc-tiers .apc-tiers__table.apc-tiers__table tr > td {
+	text-align: end;
+	white-space: nowrap;
+}
+
+.apc-tiers .apc-tiers__table.apc-tiers__table thead th:not(:first-child) {
+	text-align: end;
+}
+
+.apc-tiers__table .apc-tier__mark {
+	margin-inline-end: 8px;
+	border-radius: 2px;
+}
+
+.apc-tiers .apc-tiers__table.apc-tiers__table tr.apc-tier.is-active > * {
+	background: var(--apc-header-bg, rgba(127, 127, 127, 0.1));
+}
+
+.apc-tiers__note {
+	margin: 8px 0 0;
+	font-size: 13px;
+	opacity: 0.8;
+}
+
+.apc-tiers__save {
+	margin: 10px 0 0;
+	color: var(--apc-total-color, inherit);
+	font-weight: 600;
+}
+
+.apc-tiers__save[hidden] {
+	display: none;
+}
+
+.apc-layout-dark .apc-tiers__save,
+.apc-layout-dark .apc-tiers .apc-tier.is-active {
+	--apc-total-color: var(--apc-accent-dark);
+}
+
+@media (max-width: 480px) {
+	.apc-tiers {
+		padding: 12px;
+	}
+
+	.apc-tiers .apc-tiers__table.apc-tiers__table tr > th,
+	.apc-tiers .apc-tiers__table.apc-tiers__table tr > td {
+		padding: 8px 4px;
+	}
+}
+
+/* ---------- Stepper (− value +) ---------- */
+.apc-stepper,
+.apc-legacy-stepper {
+	display: flex !important;
+	align-items: stretch;
+	gap: 6px;
+	width: 100%;
+}
+
+.apc-stepper > input,
+.apc-stepper > .apc-input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.apc-stepper {
+	margin-bottom: 12px;
+}
+
+.apc-design .apc-stepper,
+.apc-calculator .apc-stepper {
+	margin-bottom: 0;
+}
+
+.apc-stepper > input,
+.apc-stepper > .apc-input > input,
+.apc-legacy-stepper > input.pc_calculator_item_input {
+	text-align: center;
+}
+
+.apc-stepper > input.pc_calculator_item_input,
+.apc-legacy-stepper > input.pc_calculator_item_input {
+	margin-bottom: 0 !important;
+	text-align: center !important;
+}
+
+.apc-stepper__btn,
+.apc-legacy-stepper > .minus,
+.apc-legacy-stepper > .plus {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 2.6em !important;
+	min-width: 2.6em;
+	height: auto;
+	min-height: 2.6em;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--apc-border, rgba(127, 127, 127, 0.45));
+	border-radius: 4px;
+	background: var(--apc-input-bg, transparent);
+	box-shadow: none;
+	color: var(--apc-text, inherit);
+	font: inherit;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1;
+	text-align: center;
+	cursor: pointer;
+}
+
+.apc-stepper__btn:hover:not(:disabled),
+.apc-legacy-stepper > .minus:hover:not(:disabled),
+.apc-legacy-stepper > .plus:hover:not(:disabled) {
+	border-color: var(--apc-active, var(--apc-primary, currentColor));
+	color: var(--apc-active, var(--apc-primary, currentColor));
+}
+
+.apc-stepper__btn:focus-visible,
+.apc-legacy-stepper > .minus:focus-visible,
+.apc-legacy-stepper > .plus:focus-visible {
+	outline: 2px solid var(--apc-focus, var(--apc-primary, currentColor));
+	outline-offset: 1px;
+}
+
+.apc-stepper__btn:disabled,
+.apc-legacy-stepper > .minus:disabled,
+.apc-legacy-stepper > .plus:disabled {
+	cursor: not-allowed;
+	opacity: 0.4;
+}
+
+/* ---------- Slider ---------- */
+.apc-slider {
+	margin-top: 10px;
+}
+
+.apc-slider .apc-slider__range {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	accent-color: var(--apc-active, var(--apc-primary, currentColor));
+}
+
+.apc-slider .apc-slider__range:focus-visible {
+	outline: 2px solid var(--apc-focus, var(--apc-primary, currentColor));
+	outline-offset: 2px;
+}
+
+.apc-slider__ends {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 4px;
+	color: var(--apc-muted, inherit);
+	font-size: 12px;
+	line-height: 1.3;
+}
+
+.apc-slider__value {
+	color: var(--apc-text, inherit);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.apc-slider-box-hidden {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	overflow: hidden !important;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

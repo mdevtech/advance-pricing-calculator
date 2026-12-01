@@ -1,0 +1,41 @@
+/**
+ * Admin Notice Styles - ENVATO COMPLIANT
+ * Replaces inline styles per Asset Loading requirements
+ * 
+ * @package PriceWise_Calculator_Pro
+ * @since 1.0.0
+ */
+
+/* TABLE OF CONTENTS
+   1. Uninstall Notice Styles
+   2. Calculator Page Notice Management
+*/
+
+/* 1. Uninstall Notice Styles */
+.pwcp-uninstall-notice {
+    position: relative;
+}
+
+.pwcp-notice-primary-btn {
+    margin-left: 10px;
+}
+
+.pwcp-notice-secondary-btn {
+    margin-left: 5px;
+}
+/* End Uninstall Notice Styles */
+
+/* 2. Calculator Page Notice Management
+   Hide third-party notices on calculator pages */
+.pwcp-calculator-page .notice:not(.pwcp-notice),
+.pwcp-calculator-page .updated:not(.pwcp-notice),
+.pwcp-calculator-page .error:not(.pwcp-notice) {
+    display: none !important;
+}
+
+.pwcp-calculator-page .notice.pwcp-notice,
+.pwcp-calculator-page .updated.pwcp-notice,
+.pwcp-calculator-page .error.pwcp-notice {
+    display: block !important;
+}
+/* End Calculator Page Notice Management */

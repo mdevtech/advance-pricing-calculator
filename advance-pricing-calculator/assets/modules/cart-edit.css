@@ -1,0 +1,38 @@
+/* Edit from cart: small link under the item meta. */
+.apc-cart-edit-wrap {
+	margin: 0.25em 0 0;
+	font-size: 0.875em;
+	line-height: 1.5;
+}
+
+a.apc-cart-edit {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+a.apc-cart-edit:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* Classic mini cart (header widget): the link sits under the quantity line. */
+.widget_shopping_cart .apc-cart-edit-wrap {
+	display: block;
+	margin-top: 0.25em;
+}
+
+/* Block cart + mini cart drawer: the link line has no label and starts on its own line. */
+.apc-cart-edit-line {
+	display: block;
+	margin-top: 0.25em;
+}
+
+/* No " / " separator in front of the link line. */
+.wc-block-components-product-details > span:has(+ .apc-cart-edit-line) > span[aria-hidden="true"] {
+	display: none;
+}
+
+/* The checkout order summary does not show the link. */
+.wc-block-components-order-summary-item .apc-cart-edit-line {
+	display: none;
+}

@@ -1,0 +1,801 @@
+/**
+ * PriceWise Calculator Pro - Uninstall Page Stylesheet
+ * 
+ * Complete standalone styles for the uninstall confirmation page
+ * File: assets/css/all-admin-css/admin-uninstall.css
+ * 
+ * @package PriceWise_Calculator_Pro
+ * @version 1.0.0
+ * @license GPL v2 or later
+ */
+
+/* TABLE OF CONTENTS
+   1. CSS Custom Properties & Base Styles
+   2. Hero Header
+   3. Container & Layout
+   4. Notice Styles
+   5. Section Components
+   6. Data Items Grid
+   7. Choice Cards
+   8. Sidebar Widgets
+   9. Export Status & Info Steps
+   10. Button Styles
+   11. Animations
+   12. Responsive Design
+*/
+
+/* 1. CSS Custom Properties & Base Styles */
+.pwcp-modern-admin.pwcp-page-uninstall {
+    --pwcp-primary: #844CA9;
+    --pwcp-primary-light: #b88cd4;
+    --pwcp-primary-dark: #6a3d87;
+    --pwcp-secondary: #a366cc;
+    --pwcp-accent: #06b6d4;
+    --pwcp-success: #10b981;
+    --pwcp-warning: #f59e0b;
+    --pwcp-error: #ef4444;
+    --pwcp-info: #3b82f6;
+    --pwcp-white: #ffffff;
+    --pwcp-gray-25: #fcfcfd;
+    --pwcp-gray-50: #f9fafb;
+    --pwcp-gray-100: #f3f4f6;
+    --pwcp-gray-200: #e5e7eb;
+    --pwcp-gray-300: #d1d5db;
+    --pwcp-gray-400: #9ca3af;
+    --pwcp-gray-500: #6b7280;
+    --pwcp-gray-600: #4b5563;
+    --pwcp-gray-700: #374151;
+    --pwcp-gray-800: #1f2937;
+    --pwcp-gray-900: #111827;
+    --pwcp-space-xs: 0.25rem;
+    --pwcp-space-sm: 0.5rem;
+    --pwcp-space-md: 0.75rem;
+    --pwcp-space-lg: 1rem;
+    --pwcp-space-xl: 1.25rem;
+    --pwcp-space-2xl: 1.5rem;
+    --pwcp-space-3xl: 2rem;
+    --pwcp-space-4xl: 2.5rem;
+    --pwcp-radius-sm: 0.25rem;
+    --pwcp-radius-md: 0.375rem;
+    --pwcp-radius-lg: 0.5rem;
+    --pwcp-radius-xl: 0.75rem;
+    --pwcp-radius-2xl: 1rem;
+    --pwcp-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    --pwcp-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --pwcp-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    --pwcp-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+    --pwcp-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    --pwcp-transition: all 0.15s ease-out;
+    --pwcp-transition-slow: all 0.25s ease-out;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--pwcp-gray-25);
+    min-height: 100vh;
+    color: var(--pwcp-gray-900);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.pwcp-modern-admin.pwcp-page-uninstall *,
+.pwcp-modern-admin.pwcp-page-uninstall *::before,
+.pwcp-modern-admin.pwcp-page-uninstall *::after {
+    box-sizing: border-box;
+}
+
+.pwcp-modern-admin.pwcp-page-uninstall .wp-heading-inline {
+    display: none;
+}
+/* End CSS Custom Properties & Base Styles */
+
+/* 2. Hero Header */
+.pwcp-page-uninstall .pwcp-hero-header {
+    position: relative;
+    background: linear-gradient(135deg, #844CA9 0%, #6a3d87 25%, #9358bb 50%, #a77bc3 75%, #ae75cc 100%);
+    color: var(--pwcp-white);
+    padding: var(--pwcp-space-2xl) var(--pwcp-space-xl);
+    margin: 0 -20px var(--pwcp-space-lg) -22px;
+    margin-top: -10px;
+    overflow: hidden;
+    min-height: 200px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.pwcp-page-uninstall .pwcp-hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.pwcp-page-uninstall .pwcp-hero-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.15) 2px, transparent 2px), radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.12) 1px, transparent 1px), radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.08) 3px, transparent 3px);
+    background-size: 150px 150px, 200px 200px, 300px 300px;
+    animation: pwcp-float-subtle 25s ease-in-out infinite;
+}
+
+.pwcp-page-uninstall .pwcp-hero-gradient {
+    position: absolute;
+    top: -40%;
+    right: -15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: pwcp-pulse-slow 6s ease-in-out infinite;
+    filter: blur(1px);
+}
+
+.pwcp-page-uninstall .pwcp-hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.pwcp-page-uninstall .pwcp-hero-left {
+    flex: 1;
+    max-width: 600px;
+}
+
+.pwcp-page-uninstall .pwcp-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pwcp-space-xs);
+    background: rgba(255, 255, 255, 0.25);
+    color: var(--pwcp-white);
+    padding: var(--pwcp-space-sm) var(--pwcp-space-lg);
+    border-radius: 50px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--pwcp-space-lg);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.pwcp-page-uninstall .pwcp-hero-title {
+    font-size: 46px;
+    font-weight: 900;
+    margin: 0 0 10px 0;
+    padding: 0;
+    line-height: 1.3;
+    background: linear-gradient(135deg, var(--pwcp-white) 0%, rgba(255, 255, 255, 0.95) 30%, rgba(255, 255, 255, 0.9) 60%, rgba(255, 255, 255, 0.85) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    letter-spacing: -0.02em;
+}
+
+.pwcp-page-uninstall .pwcp-hero-subtitle {
+    font-size: 1.125rem;
+    opacity: 0.95;
+    margin: 0;
+    line-height: 1.7;
+    font-weight: 400;
+    max-width: 480px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+/* End Hero Header */
+
+/* 3. Container & Layout */
+.pwcp-page-uninstall .pwcp-modern-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--pwcp-space-lg);
+}
+
+.pwcp-page-uninstall .pwcp-uninstall-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--pwcp-space-2xl);
+    margin-top: var(--pwcp-space-2xl);
+}
+
+.pwcp-page-uninstall .pwcp-uninstall-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pwcp-space-2xl);
+}
+
+.pwcp-page-uninstall .pwcp-uninstall-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pwcp-space-xl);
+}
+/* End Container & Layout */
+
+/* 4. Notice Styles */
+.pwcp-notice {
+    display: flex;
+    gap: var(--pwcp-space-lg);
+    padding: var(--pwcp-space-xl);
+    border-radius: var(--pwcp-radius-xl);
+    border: 1px solid;
+    margin-bottom: var(--pwcp-space-xl);
+}
+
+.pwcp-notice-warning {
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    border-color: var(--pwcp-warning);
+}
+
+.pwcp-notice-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--pwcp-radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pwcp-notice-warning .pwcp-notice-icon {
+    background: var(--pwcp-warning);
+    color: var(--pwcp-white);
+}
+
+.pwcp-notice-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.pwcp-notice-content h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 var(--pwcp-space-sm) 0;
+    color: var(--pwcp-gray-900);
+}
+
+.pwcp-notice-content p {
+    font-size: 0.9375rem;
+    color: var(--pwcp-gray-600);
+    margin: 0;
+    line-height: 1.5;
+}
+/* End Notice Styles */
+
+/* 5. Section Components */
+.pwcp-page-uninstall .pwcp-dashboard-section {
+    background: var(--pwcp-white);
+    border-radius: var(--pwcp-radius-2xl);
+    box-shadow: var(--pwcp-shadow-lg);
+    border: 1px solid var(--pwcp-gray-200);
+    overflow: hidden;
+}
+
+.pwcp-page-uninstall .pwcp-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: var(--pwcp-space-2xl) var(--pwcp-space-xl);
+    background: var(--pwcp-gray-25);
+    border-bottom: 1px solid var(--pwcp-gray-200);
+}
+
+.pwcp-page-uninstall .pwcp-section-title h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 var(--pwcp-space-sm) 0;
+    color: var(--pwcp-gray-900);
+}
+
+.pwcp-page-uninstall .pwcp-section-title p {
+    font-size: 0.875rem;
+    color: var(--pwcp-gray-600);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.pwcp-page-uninstall .pwcp-section-content {
+    padding: var(--pwcp-space-xl);
+}
+
+.pwcp-page-uninstall .pwcp-section-footer {
+    padding: var(--pwcp-space-xl);
+    background: var(--pwcp-gray-25);
+    border-top: 1px solid var(--pwcp-gray-200);
+    display: flex;
+    justify-content: center;
+    gap: var(--pwcp-space-md);
+}
+/* End Section Components */
+
+/* 6. Data Items Grid */
+.pwcp-data-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--pwcp-space-xl);
+}
+
+.pwcp-data-item {
+    display: flex;
+    align-items: center;
+    gap: var(--pwcp-space-lg);
+    padding: var(--pwcp-space-xl);
+    background: var(--pwcp-gray-25);
+    border-radius: var(--pwcp-radius-xl);
+    border: 1px solid var(--pwcp-gray-200);
+    transition: var(--pwcp-transition);
+}
+
+.pwcp-data-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pwcp-shadow-sm);
+}
+
+.pwcp-data-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--pwcp-radius-xl);
+    background: linear-gradient(135deg, var(--pwcp-info) 0%, #1d4ed8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--pwcp-shadow-sm);
+}
+
+.pwcp-data-icon svg {
+    width: 24px;
+    height: 24px;
+    color: var(--pwcp-white);
+}
+
+.pwcp-data-primary {
+    background: linear-gradient(135deg, var(--pwcp-primary) 0%, var(--pwcp-primary-dark) 100%);
+}
+
+.pwcp-data-success {
+    background: linear-gradient(135deg, var(--pwcp-success) 0%, #047857 100%);
+}
+
+.pwcp-data-count {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--pwcp-gray-900);
+    line-height: 1;
+    margin-bottom: var(--pwcp-space-xs);
+}
+
+.pwcp-data-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--pwcp-gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+/* End Data Items Grid */
+
+/* 7. Choice Cards */
+.pwcp-choice-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--pwcp-space-xl);
+}
+
+.pwcp-choice-card {
+    position: relative;
+    display: block;
+    padding: var(--pwcp-space-2xl);
+    background: var(--pwcp-white);
+    border: 2px solid var(--pwcp-gray-200);
+    border-radius: var(--pwcp-radius-xl);
+    cursor: pointer;
+    transition: var(--pwcp-transition);
+}
+
+.pwcp-choice-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pwcp-shadow-md);
+}
+
+.pwcp-choice-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pwcp-choice-radio:checked + .pwcp-choice-card,
+.pwcp-choice-card:has(.pwcp-choice-radio:checked) {
+    border-color: var(--pwcp-primary);
+    background: linear-gradient(135deg, rgba(132, 76, 169, 0.05) 0%, var(--pwcp-white) 100%);
+    box-shadow: 0 0 0 3px rgba(132, 76, 169, 0.1), var(--pwcp-shadow-md);
+}
+
+.pwcp-choice-danger.pwcp-choice-card:has(.pwcp-choice-radio:checked) {
+    border-color: var(--pwcp-error);
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, var(--pwcp-white) 100%);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1), var(--pwcp-shadow-md);
+}
+
+.pwcp-choice-header {
+    display: flex;
+    align-items: center;
+    gap: var(--pwcp-space-lg);
+    margin-bottom: var(--pwcp-space-lg);
+}
+
+.pwcp-choice-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--pwcp-radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pwcp-choice-recommended .pwcp-choice-icon {
+    background: linear-gradient(135deg, var(--pwcp-primary) 0%, var(--pwcp-secondary) 100%);
+    color: var(--pwcp-white);
+}
+
+.pwcp-choice-danger .pwcp-choice-icon {
+    background: linear-gradient(135deg, var(--pwcp-error) 0%, #dc2626 100%);
+    color: var(--pwcp-white);
+}
+
+.pwcp-choice-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.pwcp-choice-header h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 var(--pwcp-space-xs) 0;
+    color: var(--pwcp-gray-900);
+}
+
+.pwcp-choice-badge {
+    display: inline-flex;
+    padding: var(--pwcp-space-xs) var(--pwcp-space-sm);
+    background: linear-gradient(135deg, var(--pwcp-primary) 0%, var(--pwcp-secondary) 100%);
+    color: var(--pwcp-white);
+    border-radius: var(--pwcp-radius-lg);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.pwcp-choice-description {
+    font-size: 0.9375rem;
+    color: var(--pwcp-gray-600);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.pwcp-choice-check {
+    position: absolute;
+    top: var(--pwcp-space-xl);
+    right: var(--pwcp-space-xl);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--pwcp-gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--pwcp-transition);
+}
+
+.pwcp-choice-check svg {
+    width: 16px;
+    height: 16px;
+    color: transparent;
+    transition: var(--pwcp-transition);
+}
+
+.pwcp-choice-card:has(.pwcp-choice-radio:checked) .pwcp-choice-check {
+    background: var(--pwcp-primary);
+}
+
+.pwcp-choice-danger.pwcp-choice-card:has(.pwcp-choice-radio:checked) .pwcp-choice-check {
+    background: var(--pwcp-error);
+}
+
+.pwcp-choice-card:has(.pwcp-choice-radio:checked) .pwcp-choice-check svg {
+    color: var(--pwcp-white);
+}
+/* End Choice Cards */
+
+/* 8. Sidebar Widgets */
+.pwcp-page-uninstall .pwcp-sidebar-widget {
+    background: var(--pwcp-white);
+    border-radius: var(--pwcp-radius-xl);
+    box-shadow: var(--pwcp-shadow-md);
+    border: 1px solid var(--pwcp-gray-200);
+    overflow: hidden;
+}
+
+.pwcp-page-uninstall .pwcp-widget-header {
+    background: var(--pwcp-gray-25);
+    padding: var(--pwcp-space-lg) var(--pwcp-space-xl);
+    border-bottom: 1px solid var(--pwcp-gray-200);
+}
+
+.pwcp-page-uninstall .pwcp-widget-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--pwcp-gray-900);
+}
+
+.pwcp-page-uninstall .pwcp-widget-content {
+    padding: var(--pwcp-space-xl);
+}
+
+.pwcp-page-uninstall .pwcp-widget-content p {
+    font-size: 0.875rem;
+    color: var(--pwcp-gray-600);
+    line-height: 1.5;
+    margin: 0 0 var(--pwcp-space-lg) 0;
+}
+/* End Sidebar Widgets */
+
+/* 9. Export Status & Info Steps */
+.pwcp-export-status {
+    display: flex;
+    align-items: center;
+    gap: var(--pwcp-space-sm);
+    padding: var(--pwcp-space-md);
+    border-radius: var(--pwcp-radius-lg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: var(--pwcp-space-lg);
+}
+
+.pwcp-export-success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--pwcp-success);
+}
+
+.pwcp-export-status svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.pwcp-info-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pwcp-space-lg);
+}
+
+.pwcp-info-step {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pwcp-space-lg);
+}
+
+.pwcp-step-number {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--pwcp-primary) 0%, var(--pwcp-secondary) 100%);
+    color: var(--pwcp-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+    box-shadow: var(--pwcp-shadow-sm);
+}
+
+.pwcp-info-step p {
+    font-size: 0.875rem;
+    color: var(--pwcp-gray-600);
+    margin: 0;
+    line-height: 1.5;
+    padding-top: 6px;
+}
+/* End Export Status & Info Steps */
+
+/* 10. Button Styles */
+.pwcp-page-uninstall .pwcp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pwcp-space-sm);
+    padding: var(--pwcp-space-md) var(--pwcp-space-lg);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: var(--pwcp-radius-md);
+    cursor: pointer;
+    transition: var(--pwcp-transition);
+    white-space: nowrap;
+    text-align: center;
+    vertical-align: middle;
+    background: none;
+    outline: none;
+    line-height: 1.2;
+}
+
+.pwcp-page-uninstall .pwcp-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.pwcp-page-uninstall .pwcp-btn-primary {
+    background: linear-gradient(135deg, var(--pwcp-primary) 0%, var(--pwcp-secondary) 100%);
+    color: var(--pwcp-white);
+    border-color: var(--pwcp-primary);
+    box-shadow: var(--pwcp-shadow-sm);
+}
+
+.pwcp-page-uninstall .pwcp-btn-primary:hover {
+    background: linear-gradient(135deg, var(--pwcp-primary-dark) 0%, #5a3276 100%);
+    color: var(--pwcp-white);
+    text-decoration: none;
+    box-shadow: var(--pwcp-shadow-md);
+    transform: translateY(-1px);
+}
+
+.pwcp-page-uninstall .pwcp-btn-ghost {
+    background: var(--pwcp-white);
+    color: var(--pwcp-gray-600);
+    border-color: var(--pwcp-gray-300);
+}
+
+.pwcp-page-uninstall .pwcp-btn-ghost:hover {
+    background: var(--pwcp-gray-50);
+    border-color: var(--pwcp-gray-400);
+    color: var(--pwcp-gray-700);
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: var(--pwcp-shadow-sm);
+}
+
+.pwcp-page-uninstall .pwcp-btn-outline {
+    background: var(--pwcp-white);
+    color: var(--pwcp-primary);
+    border-color: var(--pwcp-primary);
+}
+
+.pwcp-page-uninstall .pwcp-btn-outline:hover {
+    background: var(--pwcp-primary);
+    color: var(--pwcp-white);
+    text-decoration: none;
+}
+
+.pwcp-page-uninstall .pwcp-btn-lg {
+    padding: var(--pwcp-space-lg) var(--pwcp-space-xl);
+    font-size: 0.9375rem;
+}
+
+.pwcp-btn-full {
+    width: 100%;
+}
+
+.pwcp-btn-center {
+    justify-content: center;
+}
+
+.pwcp-mt-16 {
+    margin-top: 16px;
+}
+
+.pwcp-uninstall-link {
+    color: #d63638;
+    font-weight: 600;
+}
+/* End Button Styles */
+
+/* 11. Animations */
+@keyframes pwcp-float-subtle {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+    }
+    33% {
+        transform: translateY(-8px) translateX(4px);
+    }
+    66% {
+        transform: translateY(4px) translateX(-2px);
+    }
+}
+
+@keyframes pwcp-pulse-slow {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.25;
+        transform: scale(1.05);
+    }
+}
+/* End Animations */
+
+/* 12. Responsive Design */
+@media (max-width: 1024px) {
+    .pwcp-page-uninstall .pwcp-uninstall-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .pwcp-page-uninstall .pwcp-uninstall-sidebar {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .pwcp-page-uninstall .pwcp-hero-header {
+        padding: var(--pwcp-space-xl) var(--pwcp-space-lg);
+        margin: 0 -16px var(--pwcp-space-lg) -16px;
+    }
+    
+    .pwcp-page-uninstall .pwcp-hero-title {
+        font-size: 2rem;
+    }
+    
+    .pwcp-page-uninstall .pwcp-hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .pwcp-data-items {
+        grid-template-columns: 1fr;
+    }
+    
+    .pwcp-choice-card {
+        padding: var(--pwcp-space-xl);
+    }
+    
+    .pwcp-choice-header {
+        flex-direction: row;
+        text-align: left;
+    }
+    
+    .pwcp-page-uninstall .pwcp-section-footer {
+        flex-direction: column;
+    }
+    
+    .pwcp-page-uninstall .pwcp-section-footer .pwcp-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .pwcp-page-uninstall .pwcp-hero-header {
+        padding: var(--pwcp-space-xl) var(--pwcp-space-md);
+        margin: -10px -12px var(--pwcp-space-lg) -12px;
+        min-height: 160px;
+    }
+    
+    .pwcp-page-uninstall .pwcp-hero-title {
+        font-size: 1.75rem;
+    }
+    
+    .pwcp-page-uninstall .pwcp-hero-subtitle {
+        font-size: 0.9375rem;
+    }
+    
+    .pwcp-page-uninstall .pwcp-uninstall-grid {
+        gap: var(--pwcp-space-xl);
+        margin-top: var(--pwcp-space-xl);
+    }
+    
+    .pwcp-data-item {
+        flex-direction: row;
+        text-align: left;
+    }
+    
+    .pwcp-choice-card {
+        padding: var(--pwcp-space-lg);
+    }
+}
+/* End Responsive Design */

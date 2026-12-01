@@ -1,0 +1,2298 @@
+[
+	{
+		"id": "carpet",
+		"name": "Carpet by area",
+		"category": "Flooring",
+		"icon": "dashicons-admin-home",
+		"badge": "Area",
+		"description": "Length × width × price per m², optional underlay.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Length",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.01,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Width",
+					"label": "Width",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.01,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Rate",
+					"label": "Price per m²",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 18,
+					"options": []
+				},
+				{
+					"name": "Underlay",
+					"label": "Underlay",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "None",
+							"value": 0
+						},
+						{
+							"label": "Standard",
+							"value": 4
+						},
+						{
+							"label": "Premium",
+							"value": 7
+						}
+					]
+				}
+			],
+			"formula": "Length * Width * (Rate + Underlay)",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 4,
+				"Width": 3,
+				"Underlay": 1
+			}
+		},
+		"expected": 264
+	},
+	{
+		"id": "tiles-box",
+		"name": "Tiles sold by the box",
+		"category": "Flooring",
+		"icon": "dashicons-grid-view",
+		"badge": "Box",
+		"description": "Area plus waste, rounded up to full boxes.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Area",
+					"label": "Floor area",
+					"type": "number",
+					"unit": "m²",
+					"min": 0,
+					"max": "",
+					"step": 0.01,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Waste",
+					"label": "Waste",
+					"type": "slider",
+					"unit": "%",
+					"min": 0,
+					"max": 20,
+					"step": 1,
+					"default": 10,
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "BoxArea",
+					"label": "m² per box",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 1.44,
+					"options": []
+				},
+				{
+					"name": "BoxPrice",
+					"label": "Price per box",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 38,
+					"options": []
+				}
+			],
+			"formula": "ceil(Area * (1 + Waste / 100) / BoxArea) * BoxPrice",
+			"result_label": "Total price",
+			"sample": {
+				"Area": 12,
+				"Waste": 10
+			}
+		},
+		"expected": 380
+	},
+	{
+		"id": "laminate",
+		"name": "Laminate flooring with waste",
+		"category": "Flooring",
+		"icon": "dashicons-editor-table",
+		"badge": "Box",
+		"description": "Room size plus waste, full packs only.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Room length",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.01,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Width",
+					"label": "Room width",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.01,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "PackArea",
+					"label": "m² per pack",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 2.22,
+					"options": []
+				},
+				{
+					"name": "PackPrice",
+					"label": "Price per pack",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 41,
+					"options": []
+				}
+			],
+			"formula": "ceil(Length * Width * 1.08 / PackArea) * PackPrice",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 5,
+				"Width": 4
+			}
+		},
+		"expected": 410
+	},
+	{
+		"id": "vinyl-roll",
+		"name": "Vinyl flooring from a roll",
+		"category": "Flooring",
+		"icon": "dashicons-image-flip-horizontal",
+		"badge": "Length",
+		"description": "Roll width is fixed; customer buys a length.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Length needed",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "RollWidth",
+					"label": "Roll width",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "2 m",
+							"value": 2
+						},
+						{
+							"label": "3 m",
+							"value": 3
+						},
+						{
+							"label": "4 m",
+							"value": 4
+						}
+					]
+				},
+				{
+					"name": "Rate",
+					"label": "Price per m²",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 14,
+					"options": []
+				}
+			],
+			"formula": "Length * RollWidth * Rate",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 5,
+				"RollWidth": 1
+			}
+		},
+		"expected": 210
+	},
+	{
+		"id": "wallpaper",
+		"name": "Wallpaper rolls",
+		"category": "Home Decor",
+		"icon": "dashicons-format-gallery",
+		"badge": "Rolls",
+		"description": "Wall area divided by roll coverage, rounded up.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Perimeter",
+					"label": "Room perimeter",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Height",
+					"label": "Wall height",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.01,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "RollCover",
+					"label": "m² per roll",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 5.3,
+					"options": []
+				},
+				{
+					"name": "RollPrice",
+					"label": "Price per roll",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 24,
+					"options": []
+				}
+			],
+			"formula": "ceil(Perimeter * Height / RollCover) * RollPrice",
+			"result_label": "Total price",
+			"sample": {
+				"Perimeter": 16,
+				"Height": 2.5
+			}
+		},
+		"expected": 192
+	},
+	{
+		"id": "paint",
+		"name": "Paint by wall area",
+		"category": "Home Decor",
+		"icon": "dashicons-art",
+		"badge": "Area",
+		"description": "Litres needed for the coats, rounded to full tins.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Area",
+					"label": "Wall area",
+					"type": "number",
+					"unit": "m²",
+					"min": 0,
+					"max": "",
+					"step": 0.1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Coats",
+					"label": "Coats",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "1 coat",
+							"value": 1
+						},
+						{
+							"label": "2 coats",
+							"value": 2
+						},
+						{
+							"label": "3 coats",
+							"value": 3
+						}
+					]
+				},
+				{
+					"name": "Coverage",
+					"label": "m² per litre",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 10,
+					"options": []
+				},
+				{
+					"name": "TinLitres",
+					"label": "Litres per tin",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 2.5,
+					"options": []
+				},
+				{
+					"name": "TinPrice",
+					"label": "Price per tin",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 29,
+					"options": []
+				}
+			],
+			"formula": "ceil(Area * Coats / Coverage / TinLitres) * TinPrice",
+			"result_label": "Total price",
+			"sample": {
+				"Area": 40,
+				"Coats": 1
+			}
+		},
+		"expected": 116
+	},
+	{
+		"id": "curtains",
+		"name": "Curtains by width and drop",
+		"category": "Home Decor",
+		"icon": "dashicons-align-wide",
+		"badge": "Size",
+		"description": "Fabric width × fullness × drop.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Width",
+					"label": "Window width",
+					"type": "number",
+					"unit": "cm",
+					"min": 0,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Drop",
+					"label": "Drop",
+					"type": "number",
+					"unit": "cm",
+					"min": 0,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Fullness",
+					"label": "Fullness",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "1.5×",
+							"value": 1.5
+						},
+						{
+							"label": "2×",
+							"value": 2
+						},
+						{
+							"label": "2.5×",
+							"value": 2.5
+						}
+					]
+				},
+				{
+					"name": "Rate",
+					"label": "Price per m²",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 22,
+					"options": []
+				}
+			],
+			"formula": "Width / 100 * Fullness * Drop / 100 * Rate",
+			"result_label": "Total price",
+			"sample": {
+				"Width": 200,
+				"Drop": 250,
+				"Fullness": 1
+			}
+		},
+		"expected": 220
+	},
+	{
+		"id": "blinds",
+		"name": "Roller blinds",
+		"category": "Home Decor",
+		"icon": "dashicons-align-full-width",
+		"badge": "Size",
+		"description": "Width × drop × fabric, minimum charge.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Width",
+					"label": "Width",
+					"type": "number",
+					"unit": "cm",
+					"min": 30,
+					"max": 300,
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Drop",
+					"label": "Drop",
+					"type": "number",
+					"unit": "cm",
+					"min": 30,
+					"max": 300,
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Fabric",
+					"label": "Fabric",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "Light filtering",
+							"value": 35
+						},
+						{
+							"label": "Blackout",
+							"value": 48
+						},
+						{
+							"label": "Screen",
+							"value": 55
+						}
+					]
+				}
+			],
+			"formula": "max(Width / 100 * Drop / 100 * Fabric, 40)",
+			"result_label": "Total price",
+			"sample": {
+				"Width": 120,
+				"Drop": 150,
+				"Fabric": 1
+			}
+		},
+		"expected": 86.4
+	},
+	{
+		"id": "frame",
+		"name": "Picture framing",
+		"category": "Home Decor",
+		"icon": "dashicons-format-image",
+		"badge": "Size",
+		"description": "Moulding by perimeter plus glass by area.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Width",
+					"label": "Picture width",
+					"type": "number",
+					"unit": "cm",
+					"min": 5,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Height",
+					"label": "Picture height",
+					"type": "number",
+					"unit": "cm",
+					"min": 5,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Moulding",
+					"label": "Moulding",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "Slim black",
+							"value": 0.09
+						},
+						{
+							"label": "Oak",
+							"value": 0.14
+						},
+						{
+							"label": "Gold ornate",
+							"value": 0.22
+						}
+					]
+				},
+				{
+					"name": "Glass",
+					"label": "Add glass",
+					"type": "checkbox",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 1,
+					"options": []
+				}
+			],
+			"formula": "2 * (Width + Height) * Moulding + if(Glass, Width * Height * 0.002, 0)",
+			"result_label": "Total price",
+			"sample": {
+				"Width": 40,
+				"Height": 50,
+				"Moulding": 1,
+				"Glass": 1
+			}
+		},
+		"expected": 29.2
+	},
+	{
+		"id": "fabric-metre",
+		"name": "Fabric by the metre",
+		"category": "Textiles",
+		"icon": "dashicons-admin-appearance",
+		"badge": "Length",
+		"description": "Length in 0.5 m steps × price per metre.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Length",
+					"type": "slider",
+					"unit": "m",
+					"min": 0.5,
+					"max": 20,
+					"step": 0.5,
+					"default": 1,
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Rate",
+					"label": "Price per metre",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 12,
+					"options": []
+				}
+			],
+			"formula": "Length * Rate",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 3.5
+			}
+		},
+		"expected": 42
+	},
+	{
+		"id": "ribbon",
+		"name": "Ribbon / trim by length",
+		"category": "Textiles",
+		"icon": "dashicons-minus",
+		"badge": "Length",
+		"description": "Price per metre with a bulk price from 50 m.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Length",
+					"type": "number",
+					"unit": "m",
+					"min": 1,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				}
+			],
+			"formula": "Length * if(Length >= 50, 0.6, 0.9)",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 60
+			}
+		},
+		"expected": 36
+	},
+	{
+		"id": "tshirt-print",
+		"name": "Custom T-shirt printing",
+		"category": "Textiles",
+		"icon": "dashicons-format-aside",
+		"badge": "Quantity",
+		"description": "Shirts × (shirt + print per side) + setup.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Qty",
+					"label": "Shirts",
+					"type": "number",
+					"unit": "pcs",
+					"min": 1,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Sides",
+					"label": "Print sides",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "Front",
+							"value": 1
+						},
+						{
+							"label": "Front + back",
+							"value": 2
+						}
+					]
+				},
+				{
+					"name": "Shirt",
+					"label": "Shirt price",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 6,
+					"options": []
+				},
+				{
+					"name": "PrintSide",
+					"label": "Print per side",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 3.5,
+					"options": []
+				},
+				{
+					"name": "Setup",
+					"label": "Setup fee",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 25,
+					"options": []
+				}
+			],
+			"formula": "Qty * (Shirt + Sides * PrintSide) + Setup",
+			"result_label": "Total price",
+			"sample": {
+				"Qty": 20,
+				"Sides": 1
+			}
+		},
+		"expected": 285
+	},
+	{
+		"id": "upholstery",
+		"name": "Upholstery foam cut to size",
+		"category": "Textiles",
+		"icon": "dashicons-screenoptions",
+		"badge": "Volume",
+		"description": "L × W × thickness × density price.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Length",
+					"type": "number",
+					"unit": "cm",
+					"min": 0,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Width",
+					"label": "Width",
+					"type": "number",
+					"unit": "cm",
+					"min": 0,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Thickness",
+					"label": "Thickness",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "5 cm",
+							"value": 5
+						},
+						{
+							"label": "10 cm",
+							"value": 10
+						},
+						{
+							"label": "15 cm",
+							"value": 15
+						}
+					]
+				},
+				{
+					"name": "Density",
+					"label": "Foam",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "Medium",
+							"value": 0.0011
+						},
+						{
+							"label": "Firm",
+							"value": 0.0015
+						},
+						{
+							"label": "Memory",
+							"value": 0.0026
+						}
+					]
+				}
+			],
+			"formula": "Length * Width * Thickness * Density",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 180,
+				"Width": 60,
+				"Thickness": 1,
+				"Density": 1
+			}
+		},
+		"expected": 162
+	},
+	{
+		"id": "meat-kg",
+		"name": "Meat by weight",
+		"category": "Food & Beverage",
+		"icon": "dashicons-carrot",
+		"badge": "Weight",
+		"description": "Weight slider × price per kg (uses product price).",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Weight",
+					"label": "Weight",
+					"type": "slider",
+					"unit": "kg",
+					"min": 0.5,
+					"max": 5,
+					"step": 0.5,
+					"default": 1,
+					"required": true,
+					"value": "",
+					"options": []
+				}
+			],
+			"formula": "Weight * price",
+			"result_label": "Total price",
+			"sample": {
+				"Weight": 2,
+				"price": 12
+			}
+		},
+		"expected": 24
+	},
+	{
+		"id": "coffee",
+		"name": "Coffee beans by weight",
+		"category": "Food & Beverage",
+		"icon": "dashicons-coffee",
+		"badge": "Weight",
+		"description": "Grams × price per kg, grind option.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Grams",
+					"label": "Bag size",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "250 g",
+							"value": 250
+						},
+						{
+							"label": "500 g",
+							"value": 500
+						},
+						{
+							"label": "1 kg",
+							"value": 1000
+						}
+					]
+				},
+				{
+					"name": "Grind",
+					"label": "Grind",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "Whole bean",
+							"value": 0
+						},
+						{
+							"label": "Ground",
+							"value": 1
+						}
+					]
+				},
+				{
+					"name": "PerKg",
+					"label": "Price per kg",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 32,
+					"options": []
+				}
+			],
+			"formula": "Grams / 1000 * PerKg + Grind",
+			"result_label": "Total price",
+			"sample": {
+				"Grams": 1,
+				"Grind": 1
+			}
+		},
+		"expected": 17
+	},
+	{
+		"id": "cake",
+		"name": "Custom cake by servings",
+		"category": "Food & Beverage",
+		"icon": "dashicons-buddicons-community",
+		"badge": "Quantity",
+		"description": "Servings × price per serving + decoration.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Servings",
+					"label": "Servings",
+					"type": "number",
+					"unit": "",
+					"min": 6,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Decor",
+					"label": "Decoration",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "Simple",
+							"value": 0
+						},
+						{
+							"label": "Theme",
+							"value": 25
+						},
+						{
+							"label": "Premium",
+							"value": 60
+						}
+					]
+				}
+			],
+			"formula": "Servings * 3.2 + Decor",
+			"result_label": "Total price",
+			"sample": {
+				"Servings": 20,
+				"Decor": 1
+			}
+		},
+		"expected": 89
+	},
+	{
+		"id": "catering",
+		"name": "Catering per guest",
+		"category": "Food & Beverage",
+		"icon": "dashicons-groups",
+		"badge": "Quantity",
+		"description": "Guests × menu price, minimum order.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Guests",
+					"label": "Guests",
+					"type": "number",
+					"unit": "",
+					"min": 1,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Menu",
+					"label": "Menu",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "Standard",
+							"value": 18
+						},
+						{
+							"label": "Deluxe",
+							"value": 27
+						}
+					]
+				},
+				{
+					"name": "Delivery",
+					"label": "Delivery",
+					"type": "checkbox",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 35,
+					"options": []
+				}
+			],
+			"formula": "max(Guests * Menu, 150) + Delivery",
+			"result_label": "Total price",
+			"sample": {
+				"Guests": 30,
+				"Menu": 0,
+				"Delivery": 1
+			}
+		},
+		"expected": 575
+	},
+	{
+		"id": "banner",
+		"name": "Vinyl banner",
+		"category": "Signage & Print",
+		"icon": "dashicons-flag",
+		"badge": "Area",
+		"description": "Width × height × material + setup fee.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Width",
+					"label": "Width",
+					"type": "number",
+					"unit": "m",
+					"min": 0.5,
+					"max": 10,
+					"step": 0.1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Height",
+					"label": "Height",
+					"type": "number",
+					"unit": "m",
+					"min": 0.3,
+					"max": 5,
+					"step": 0.1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Material",
+					"label": "Material",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "Vinyl",
+							"value": 80
+						},
+						{
+							"label": "Mesh",
+							"value": 60
+						}
+					]
+				},
+				{
+					"name": "SetupFee",
+					"label": "Setup fee",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 15,
+					"options": []
+				}
+			],
+			"formula": "( Width * Height * Material ) + SetupFee",
+			"result_label": "Total price",
+			"sample": {
+				"Width": 3,
+				"Height": 2,
+				"Material": 0
+			}
+		},
+		"expected": 495
+	},
+	{
+		"id": "sticker",
+		"name": "Stickers by size and quantity",
+		"category": "Signage & Print",
+		"icon": "dashicons-tag",
+		"badge": "Quantity",
+		"description": "Area per sticker × quantity with bulk discount.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Width",
+					"label": "Width",
+					"type": "number",
+					"unit": "cm",
+					"min": 2,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Height",
+					"label": "Height",
+					"type": "number",
+					"unit": "cm",
+					"min": 2,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Qty",
+					"label": "Quantity",
+					"type": "number",
+					"unit": "pcs",
+					"min": 10,
+					"max": "",
+					"step": 10,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				}
+			],
+			"formula": "Width * Height * Qty * 0.012 * if(Qty >= 500, 0.8, 1)",
+			"result_label": "Total price",
+			"sample": {
+				"Width": 5,
+				"Height": 5,
+				"Qty": 100
+			}
+		},
+		"expected": 30
+	},
+	{
+		"id": "poster",
+		"name": "Poster printing",
+		"category": "Signage & Print",
+		"icon": "dashicons-media-document",
+		"badge": "Size",
+		"description": "Paper size × copies.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Size",
+					"label": "Size",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "A3",
+							"value": 4
+						},
+						{
+							"label": "A2",
+							"value": 7
+						},
+						{
+							"label": "A1",
+							"value": 12
+						},
+						{
+							"label": "A0",
+							"value": 20
+						}
+					]
+				},
+				{
+					"name": "Copies",
+					"label": "Copies",
+					"type": "number",
+					"unit": "pcs",
+					"min": 1,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Laminate",
+					"label": "Laminate",
+					"type": "checkbox",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 3,
+					"options": []
+				}
+			],
+			"formula": "Copies * (Size + Laminate)",
+			"result_label": "Total price",
+			"sample": {
+				"Size": 2,
+				"Copies": 5,
+				"Laminate": 1
+			}
+		},
+		"expected": 75
+	},
+	{
+		"id": "business-cards",
+		"name": "Business cards",
+		"category": "Signage & Print",
+		"icon": "dashicons-id",
+		"badge": "Quantity",
+		"description": "Packs of 250 with finish option.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Packs",
+					"label": "Quantity",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "250",
+							"value": 1
+						},
+						{
+							"label": "500",
+							"value": 2
+						},
+						{
+							"label": "1000",
+							"value": 4
+						}
+					]
+				},
+				{
+					"name": "Finish",
+					"label": "Finish",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "Matte",
+							"value": 0
+						},
+						{
+							"label": "Gloss",
+							"value": 4
+						},
+						{
+							"label": "Soft touch",
+							"value": 9
+						}
+					]
+				}
+			],
+			"formula": "Packs * 19 + Finish",
+			"result_label": "Total price",
+			"sample": {
+				"Packs": 1,
+				"Finish": 1
+			}
+		},
+		"expected": 42
+	},
+	{
+		"id": "sign-board",
+		"name": "Aluminium sign board",
+		"category": "Signage & Print",
+		"icon": "dashicons-welcome-widgets-menus",
+		"badge": "Area",
+		"description": "Area × board price, round up to 0.25 m².",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Width",
+					"label": "Width",
+					"type": "number",
+					"unit": "cm",
+					"min": 20,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Height",
+					"label": "Height",
+					"type": "number",
+					"unit": "cm",
+					"min": 20,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Board",
+					"label": "Board",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "3 mm ACM",
+							"value": 95
+						},
+						{
+							"label": "5 mm ACM",
+							"value": 125
+						}
+					]
+				}
+			],
+			"formula": "ceil(Width * Height / 10000 * 4) / 4 * Board",
+			"result_label": "Total price",
+			"sample": {
+				"Width": 120,
+				"Height": 60,
+				"Board": 0
+			}
+		},
+		"expected": 71.25
+	},
+	{
+		"id": "concrete",
+		"name": "Concrete by volume",
+		"category": "Construction",
+		"icon": "dashicons-building",
+		"badge": "Volume",
+		"description": "L × W × depth in m³, minimum 1 m³.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Length",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Width",
+					"label": "Width",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Depth",
+					"label": "Depth",
+					"type": "number",
+					"unit": "cm",
+					"min": 0,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Rate",
+					"label": "Price per m³",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 110,
+					"options": []
+				}
+			],
+			"formula": "max(Length * Width * Depth / 100, 1) * Rate",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 5,
+				"Width": 4,
+				"Depth": 10
+			}
+		},
+		"expected": 220
+	},
+	{
+		"id": "topsoil",
+		"name": "Topsoil / gravel by bulk bag",
+		"category": "Garden",
+		"icon": "dashicons-palmtree",
+		"badge": "Volume",
+		"description": "Area × depth, rounded up to bulk bags.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Area",
+					"label": "Area",
+					"type": "number",
+					"unit": "m²",
+					"min": 0,
+					"max": "",
+					"step": 0.1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Depth",
+					"label": "Depth",
+					"type": "number",
+					"unit": "cm",
+					"min": 0,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "BagVolume",
+					"label": "m³ per bag",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 0.7,
+					"options": []
+				},
+				{
+					"name": "BagPrice",
+					"label": "Price per bag",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 65,
+					"options": []
+				}
+			],
+			"formula": "ceil(Area * Depth / 100 / BagVolume) * BagPrice",
+			"result_label": "Total price",
+			"sample": {
+				"Area": 20,
+				"Depth": 10
+			}
+		},
+		"expected": 195
+	},
+	{
+		"id": "turf",
+		"name": "Artificial grass",
+		"category": "Garden",
+		"icon": "dashicons-admin-site-alt3",
+		"badge": "Area",
+		"description": "Roll width 2 or 4 m, length to buy + glue option.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Length",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "RollWidth",
+					"label": "Roll width",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "2 m",
+							"value": 2
+						},
+						{
+							"label": "4 m",
+							"value": 4
+						}
+					]
+				},
+				{
+					"name": "Glue",
+					"label": "Adhesive kit",
+					"type": "checkbox",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 18,
+					"options": []
+				},
+				{
+					"name": "Rate",
+					"label": "Price per m²",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 16,
+					"options": []
+				}
+			],
+			"formula": "Length * RollWidth * Rate + Glue",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 5,
+				"RollWidth": 1,
+				"Glue": 1
+			}
+		},
+		"expected": 338
+	},
+	{
+		"id": "fencing",
+		"name": "Fence panels",
+		"category": "Garden",
+		"icon": "dashicons-image-rotate-right",
+		"badge": "Length",
+		"description": "Fence length divided into panels and posts.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Fence length",
+					"type": "number",
+					"unit": "m",
+					"min": 0,
+					"max": "",
+					"step": 0.1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "PanelWidth",
+					"label": "Panel width",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 1.83,
+					"options": []
+				},
+				{
+					"name": "PanelPrice",
+					"label": "Panel price",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 42,
+					"options": []
+				},
+				{
+					"name": "PostPrice",
+					"label": "Post price",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 14,
+					"options": []
+				}
+			],
+			"formula": "ceil(Length / PanelWidth) * PanelPrice + (ceil(Length / PanelWidth) + 1) * PostPrice",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 10
+			}
+		},
+		"expected": 350
+	},
+	{
+		"id": "glass",
+		"name": "Glass cut to size",
+		"category": "Construction",
+		"icon": "dashicons-editor-expand",
+		"badge": "Area",
+		"description": "Area × glass type, edge polishing by perimeter.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Width",
+					"label": "Width",
+					"type": "number",
+					"unit": "mm",
+					"min": 100,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Height",
+					"label": "Height",
+					"type": "number",
+					"unit": "mm",
+					"min": 100,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Glass",
+					"label": "Glass",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "4 mm clear",
+							"value": 45
+						},
+						{
+							"label": "6 mm toughened",
+							"value": 85
+						}
+					]
+				},
+				{
+					"name": "Polish",
+					"label": "Polished edges",
+					"type": "checkbox",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 1,
+					"options": []
+				}
+			],
+			"formula": "Width * Height / 1000000 * Glass + if(Polish, 2 * (Width + Height) / 1000 * 6, 0)",
+			"result_label": "Total price",
+			"sample": {
+				"Width": 1000,
+				"Height": 500,
+				"Glass": 1,
+				"Polish": 1
+			}
+		},
+		"expected": 60.5
+	},
+	{
+		"id": "steel-bar",
+		"name": "Steel bar cut to length",
+		"category": "Metal & Wood",
+		"icon": "dashicons-hammer",
+		"badge": "Length",
+		"description": "Length × price per metre + cutting fee per piece.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Length per piece",
+					"type": "number",
+					"unit": "m",
+					"min": 0.1,
+					"max": "",
+					"step": 0.01,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Pieces",
+					"label": "Pieces",
+					"type": "number",
+					"unit": "pcs",
+					"min": 1,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Profile",
+					"label": "Profile",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "20 mm round",
+							"value": 4.2
+						},
+						{
+							"label": "25 mm square",
+							"value": 6.8
+						},
+						{
+							"label": "40×20 tube",
+							"value": 7.5
+						}
+					]
+				},
+				{
+					"name": "CutFee",
+					"label": "Cut fee per piece",
+					"type": "hidden",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": false,
+					"value": 2,
+					"options": []
+				}
+			],
+			"formula": "Pieces * (Length * Profile + CutFee)",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 1.5,
+				"Pieces": 4,
+				"Profile": 0
+			}
+		},
+		"expected": 33.2
+	},
+	{
+		"id": "sheet-metal",
+		"name": "Sheet metal by area",
+		"category": "Metal & Wood",
+		"icon": "dashicons-tablet",
+		"badge": "Area",
+		"description": "Width × height × thickness price.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Width",
+					"label": "Width",
+					"type": "number",
+					"unit": "mm",
+					"min": 50,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Height",
+					"label": "Height",
+					"type": "number",
+					"unit": "mm",
+					"min": 50,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Thickness",
+					"label": "Thickness",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "1 mm",
+							"value": 38
+						},
+						{
+							"label": "2 mm",
+							"value": 72
+						},
+						{
+							"label": "3 mm",
+							"value": 105
+						}
+					]
+				}
+			],
+			"formula": "Width * Height / 1000000 * Thickness",
+			"result_label": "Total price",
+			"sample": {
+				"Width": 1000,
+				"Height": 500,
+				"Thickness": 1
+			}
+		},
+		"expected": 36
+	},
+	{
+		"id": "timber",
+		"name": "Timber board cut to length",
+		"category": "Metal & Wood",
+		"icon": "dashicons-admin-tools",
+		"badge": "Length",
+		"description": "Length × board price per metre, round to 10 cm.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Length",
+					"type": "number",
+					"unit": "cm",
+					"min": 10,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Board",
+					"label": "Board",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "18×94 mm pine",
+							"value": 3.1
+						},
+						{
+							"label": "22×144 mm oak",
+							"value": 14.5
+						}
+					]
+				},
+				{
+					"name": "Qty",
+					"label": "Quantity",
+					"type": "number",
+					"unit": "pcs",
+					"min": 1,
+					"max": "",
+					"step": 1,
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				}
+			],
+			"formula": "ceil(Length / 10) / 10 * Board * Qty",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 245,
+				"Board": 0,
+				"Qty": 2
+			}
+		},
+		"expected": 15.5
+	},
+	{
+		"id": "worktop",
+		"name": "Kitchen worktop",
+		"category": "Metal & Wood",
+		"icon": "dashicons-table-row-after",
+		"badge": "Size",
+		"description": "Length × depth × material + cut-outs.",
+		"config": {
+			"version": 1,
+			"fields": [
+				{
+					"name": "Length",
+					"label": "Length",
+					"type": "number",
+					"unit": "mm",
+					"min": 300,
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": []
+				},
+				{
+					"name": "Depth",
+					"label": "Depth",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "600 mm",
+							"value": 0.6
+						},
+						{
+							"label": "650 mm",
+							"value": 0.65
+						}
+					]
+				},
+				{
+					"name": "Material",
+					"label": "Material",
+					"type": "dropdown",
+					"unit": "",
+					"min": "",
+					"max": "",
+					"step": "",
+					"default": "",
+					"required": true,
+					"value": "",
+					"options": [
+						{
+							"label": "Laminate",
+							"value": 85
+						},
+						{
+							"label": "Solid oak",
+							"value": 240
+						},
+						{
+							"label": "Quartz",
+							"value": 420
+						}
+					]
+				},
+				{
+					"name": "Cutouts",
+					"label": "Sink / hob cut-outs",
+					"type": "number",
+					"unit": "pcs",
+					"min": 0,
+					"max": 3,
+					"step": 1,
+					"default": "",
+					"required": false,
+					"value": "",
+					"options": []
+				}
+			],
+			"formula": "Length / 1000 * Depth * Material + Cutouts * 45",
+			"result_label": "Total price",
+			"sample": {
+				"Length": 3000,
+				"Depth": 0,
+				"Material": 1,
+				"Cutouts": 2
+			}
+		},
+		"expected": 522
+	}
+]

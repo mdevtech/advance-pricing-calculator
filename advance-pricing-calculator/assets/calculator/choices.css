@@ -1,0 +1,135 @@
+/* Formula calculator (GAP-03, GAP-09): radio buttons, image swatches, fields hidden by conditions. Inherits theme fonts and colours. */
+.apc-field--radio,
+.apc-field--swatch {
+	grid-column: 1 / -1;
+}
+
+.apc-calculator .apc-choices {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.apc-calculator .apc-choices legend.apc-field__label {
+	float: none;
+	width: auto;
+	margin: 0 0 6px;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.apc-choices__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+}
+
+.apc-calculator .apc-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.apc-calculator .apc-choice .apc-choice__input {
+	margin: 0;
+}
+
+.apc-choice__price {
+	white-space: nowrap;
+	opacity: 0.7;
+}
+
+/* Swatches: image card, radio kept for keyboard and screen readers but visually hidden. */
+.apc-choices--swatch .apc-choices__list {
+	gap: 10px;
+}
+
+.apc-calculator .apc-swatch {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	width: 88px;
+	margin: 0;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.3;
+	text-align: center;
+	cursor: pointer;
+}
+
+.apc-calculator .apc-swatch .apc-choice__input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+	opacity: 0;
+}
+
+.apc-swatch__box {
+	display: block;
+	width: 72px;
+	height: 72px;
+	padding: 3px;
+	border: 1px solid var(--apc-border, rgba(127, 127, 127, 0.28));
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.apc-calculator .apc-swatch__img,
+.apc-swatch__blank {
+	display: block;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	border-radius: 2px;
+	object-fit: cover;
+}
+
+.apc-swatch__blank {
+	background: rgba(127, 127, 127, 0.12);
+}
+
+.apc-swatch:hover .apc-swatch__box {
+	border-color: rgba(127, 127, 127, 0.6);
+}
+
+.apc-swatch .apc-choice__input:checked + .apc-swatch__box {
+	border-color: currentColor;
+	box-shadow: 0 0 0 1px currentColor;
+}
+
+.apc-swatch .apc-choice__input:focus-visible + .apc-swatch__box {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.apc-swatch .apc-choice__input[aria-invalid="true"] + .apc-swatch__box {
+	border-color: var(--apc-error, #b32d2e);
+}
+
+.apc-swatch .apc-choice__text {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+.apc-swatch .apc-choice__price {
+	display: block;
+}
+
+/* Fields hidden by their show/hide conditions (GAP-09). */
+.apc-calculator .apc-field[hidden] {
+	display: none !important;
+}

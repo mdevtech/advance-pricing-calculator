@@ -1,0 +1,2365 @@
+/**
+ * PriceWise Calculator Pro - Frontend Styles
+ * 
+ * @package PriceWise_Calculator_Pro
+ * @version 1.0.0
+ * @author Your Name
+ * @license GPL-2.0+
+ * 
+ * TABLE OF CONTENTS:
+ * 
+ * 1. CSS Reset & Base Styles
+ * 2. Input Isolation
+ * 3. Button Isolation
+ * 4. Calculator Container
+ * 5. Calculator Header
+ * 6. Progress Bars
+ * 7. Navigation
+ * 8. Form Elements
+ * 9. Field Types
+ *    9.1 Radio Buttons
+ *    9.2 Checkboxes  
+ *    9.3 Number Inputs
+ *    9.4 Text Inputs
+ *      9.4.1 Textarea Inputs
+ *    9.5 Select Dropdowns
+ *    9.6 Range Sliders
+*     9.7 File Upload
+ * 10. Price Tags
+ * 11. Footer Section
+ * 12. Error and Validation
+ * 13. Animations and Transitions
+ * 14. WooCommerce Integration
+ * 15. Accessibility
+*  16. Enhanced Text Color Protection
+ * 17. Responsive Design (Media Queries)
+ */
+
+/* =================================================================
+   1. CSS Reset & Base Styles
+   ================================================================= */
+
+.pwcp-calculator-container,
+.pwcp-calculator-container * {
+    box-sizing: border-box;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.pwcp-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.pwcp-hidden {
+    display: none;
+}
+
+.pwcp-calculator-container input[type="text"],
+.pwcp-calculator-container input[type="number"],
+.pwcp-calculator-container input[type="email"],
+.pwcp-calculator-container input[type="tel"],
+.pwcp-calculator-container input[type="url"],
+.pwcp-calculator-container input[type="search"],
+.pwcp-calculator-container input[type="password"],
+.pwcp-calculator-container input[type="radio"],
+.pwcp-calculator-container input[type="checkbox"],
+.pwcp-calculator-container input[type="range"],
+.pwcp-calculator-container textarea,
+.pwcp-calculator-container select,
+.pwcp-calculator-container button {
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    outline-color: transparent;
+    border-style: solid;
+}
+
+.pwcp-calculator-container input[type="text"]:focus,
+.pwcp-calculator-container input[type="number"]:focus,
+.pwcp-calculator-container input[type="email"]:focus,
+.pwcp-calculator-container input[type="tel"]:focus,
+.pwcp-calculator-container input[type="url"]:focus,
+.pwcp-calculator-container input[type="search"]:focus,
+.pwcp-calculator-container input[type="password"]:focus,
+.pwcp-calculator-container input[type="radio"]:focus,
+.pwcp-calculator-container input[type="checkbox"]:focus,
+.pwcp-calculator-container input[type="range"]:focus,
+.pwcp-calculator-container textarea:focus,
+.pwcp-calculator-container select:focus,
+.pwcp-calculator-container button:focus {
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    outline-color: transparent;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container input[type="text"]:active,
+.pwcp-calculator-container input[type="number"]:active,
+.pwcp-calculator-container textarea:active,
+.pwcp-calculator-container select:active,
+.pwcp-calculator-container button:active {
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    outline-color: transparent;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container input[type="text"]:focus-visible,
+.pwcp-calculator-container input[type="number"]:focus-visible,
+.pwcp-calculator-container textarea:focus-visible,
+.pwcp-calculator-container select:focus-visible,
+.pwcp-calculator-container button:focus-visible {
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    outline-color: transparent;
+    box-shadow: none;
+}
+
+/* End CSS Reset & Base Styles */
+
+
+/* =================================================================
+   2. Input Isolation - Prevent Theme CSS Interference
+   ================================================================= */
+
+.pwcp-calculator-container.pwcp-modern-design input[type="text"],
+.pwcp-calculator-container.pwcp-modern-design input[type="number"],
+.pwcp-calculator-container.pwcp-modern-design input[type="email"],
+.pwcp-calculator-container.pwcp-modern-design input[type="tel"],
+.pwcp-calculator-container.pwcp-modern-design input[type="url"],
+.pwcp-calculator-container.pwcp-modern-design input[type="search"],
+.pwcp-calculator-container.pwcp-modern-design input[type="password"],
+.pwcp-calculator-container.pwcp-modern-design textarea,
+.pwcp-calculator-container.pwcp-modern-design select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: transparent;
+    background-image: none;
+    border-style: solid;
+    border-color: inherit;
+    border-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    outline-color: transparent;
+    outline-offset: 0;
+    text-shadow: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design input[type="text"]:hover,
+.pwcp-calculator-container.pwcp-modern-design input[type="number"]:hover,
+.pwcp-calculator-container.pwcp-modern-design input[type="email"]:hover,
+.pwcp-calculator-container.pwcp-modern-design input[type="tel"]:hover,
+.pwcp-calculator-container.pwcp-modern-design input[type="url"]:hover,
+.pwcp-calculator-container.pwcp-modern-design input[type="search"]:hover,
+.pwcp-calculator-container.pwcp-modern-design input[type="password"]:hover,
+.pwcp-calculator-container.pwcp-modern-design textarea:hover,
+.pwcp-calculator-container.pwcp-modern-design select:hover {
+    border-style: solid;
+    border-color: inherit;
+    border-width: 0;
+    box-shadow: none;
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    outline-color: transparent;
+    background-image: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design input[type="text"]:focus,
+.pwcp-calculator-container.pwcp-modern-design input[type="number"]:focus,
+.pwcp-calculator-container.pwcp-modern-design input[type="email"]:focus,
+.pwcp-calculator-container.pwcp-modern-design input[type="tel"]:focus,
+.pwcp-calculator-container.pwcp-modern-design input[type="url"]:focus,
+.pwcp-calculator-container.pwcp-modern-design input[type="search"]:focus,
+.pwcp-calculator-container.pwcp-modern-design input[type="password"]:focus,
+.pwcp-calculator-container.pwcp-modern-design textarea:focus,
+.pwcp-calculator-container.pwcp-modern-design select:focus {
+    border-style: solid;
+    border-color: inherit;
+    border-width: 0;
+    box-shadow: none;
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    outline-color: transparent;
+    outline-offset: 0;
+    background-image: none;
+    text-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design input[type="text"]:active,
+.pwcp-calculator-container.pwcp-modern-design input[type="number"]:active,
+.pwcp-calculator-container.pwcp-modern-design input[type="email"]:active,
+.pwcp-calculator-container.pwcp-modern-design input[type="tel"]:active,
+.pwcp-calculator-container.pwcp-modern-design input[type="url"]:active,
+.pwcp-calculator-container.pwcp-modern-design input[type="search"]:active,
+.pwcp-calculator-container.pwcp-modern-design input[type="password"]:active,
+.pwcp-calculator-container.pwcp-modern-design textarea:active,
+.pwcp-calculator-container.pwcp-modern-design select:active {
+    border-style: solid;
+    border-color: inherit;
+    border-width: 0;
+    box-shadow: none;
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    outline-color: transparent;
+    background-image: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design input[type="text"]:focus-visible,
+.pwcp-calculator-container.pwcp-modern-design input[type="number"]:focus-visible,
+.pwcp-calculator-container.pwcp-modern-design input[type="email"]:focus-visible,
+.pwcp-calculator-container.pwcp-modern-design input[type="tel"]:focus-visible,
+.pwcp-calculator-container.pwcp-modern-design input[type="url"]:focus-visible,
+.pwcp-calculator-container.pwcp-modern-design input[type="search"]:focus-visible,
+.pwcp-calculator-container.pwcp-modern-design input[type="password"]:focus-visible,
+.pwcp-calculator-container.pwcp-modern-design textarea:focus-visible,
+.pwcp-calculator-container.pwcp-modern-design select:focus-visible {
+    border-style: solid;
+    border-color: inherit;
+    border-width: 0;
+    box-shadow: none;
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    outline-color: transparent;
+    outline-offset: 0;
+    background-image: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design input[type="radio"],
+.pwcp-calculator-container.pwcp-modern-design input[type="checkbox"],
+.pwcp-calculator-container.pwcp-modern-design input[type="range"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: 0;
+    border-width: 0;
+    border-style: none;
+    box-shadow: none;
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design input[type="radio"]:focus,
+.pwcp-calculator-container.pwcp-modern-design input[type="checkbox"]:focus,
+.pwcp-calculator-container.pwcp-modern-design input[type="range"]:focus {
+    border: 0;
+    border-width: 0;
+    box-shadow: none;
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+}
+
+/* End Input Isolation */
+
+
+/* =================================================================
+   3. Button Isolation - Prevent Theme CSS Interference
+   ================================================================= */
+
+.pwcp-calculator-container.pwcp-modern-design button,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"],
+.pwcp-calculator-container.pwcp-modern-design button[type="submit"],
+.pwcp-calculator-container.pwcp-modern-design button[type="reset"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+    text-shadow: none;
+    box-sizing: border-box;
+    border-style: solid;
+    box-shadow: none;
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.2;
+    text-decoration: none;
+    margin: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design button:hover,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"]:hover,
+.pwcp-calculator-container.pwcp-modern-design button[type="submit"]:hover,
+.pwcp-calculator-container.pwcp-modern-design button[type="reset"]:hover {
+    box-shadow: none;
+    outline: 0;
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.pwcp-calculator-container.pwcp-modern-design button:focus,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"]:focus,
+.pwcp-calculator-container.pwcp-modern-design button[type="submit"]:focus,
+.pwcp-calculator-container.pwcp-modern-design button[type="reset"]:focus {
+    box-shadow: none;
+    outline: 0;
+    outline-width: 0;
+    outline-style: none;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.pwcp-calculator-container.pwcp-modern-design button:active,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"]:active,
+.pwcp-calculator-container.pwcp-modern-design button[type="submit"]:active,
+.pwcp-calculator-container.pwcp-modern-design button[type="reset"]:active {
+    box-shadow: none;
+    outline: 0;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* End Button Isolation */
+
+
+/* =================================================================
+   4. Calculator Container
+   ================================================================= */
+
+.pwcp-calculator-container.pwcp-modern-design {
+    max-width: 400px;
+    margin: 20px 0 24px 10px;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.12);
+    overflow: visible;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* End Calculator Container */
+
+
+/* =================================================================
+   5. Calculator Header
+   ================================================================= */
+
+.pwcp-calculator-header {
+    padding: 32px 24px 24px;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.pwcp-calculator-title {
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+    font-family: 'Roboto', sans-serif;
+    letter-spacing: 0.25px;
+}
+
+.pwcp-calculator-description {
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.9;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+/* End Calculator Header */
+
+/* =================================================================
+   7. Navigation
+   ================================================================= */
+
+.pwcp-nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: #FFFBFE;
+    border-bottom: 1px solid #E6E0E9;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-prev-btn,
+.pwcp-calculator-container.pwcp-modern-design button.pwcp-prev-btn,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-prev-btn {
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-transform: none;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    min-width: 80px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    outline: 0;
+    text-decoration: none;
+    background: #F7F2FA;
+    background-color: #F7F2FA;
+    background-image: none;
+    border: 1px solid #E6E0E9;
+    border-width: 1px;
+    border-style: solid;
+    color: #49454F;
+    box-shadow: none;
+    text-shadow: none;
+    margin: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-prev-btn:hover:not(:disabled),
+.pwcp-calculator-container.pwcp-modern-design button.pwcp-prev-btn:hover:not(:disabled),
+.pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-prev-btn:hover:not(:disabled) {
+    background: #e1ccf0;
+    background-color: #e1ccf0;
+    background-image: none;
+    border-color: #d4b8e5;
+    outline: 0;
+    box-shadow: none;
+    text-shadow: none;
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-prev-btn:focus,
+.pwcp-calculator-container.pwcp-modern-design button.pwcp-prev-btn:focus,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-prev-btn:focus {
+    outline: 0;
+    box-shadow: none;
+    text-shadow: none;
+    background-image: none;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-prev-btn:active,
+.pwcp-calculator-container.pwcp-modern-design button.pwcp-prev-btn:active,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-prev-btn:active {
+    outline: 0;
+    box-shadow: none;
+    text-shadow: none;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-prev-btn:disabled,
+.pwcp-calculator-container.pwcp-modern-design button.pwcp-prev-btn:disabled,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-prev-btn:disabled {
+    opacity: 0.68;
+    cursor: not-allowed;
+    background-image: none;
+    border-color: #E0E0E0;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.pwcp-step-counter {
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    letter-spacing: 0.1px;
+    line-height: 1.2;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-next-btn,
+.pwcp-calculator-container.pwcp-modern-design button.pwcp-next-btn,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-next-btn {
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-transform: none;
+    cursor: pointer;
+    padding: 10px 24px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    min-width: 80px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    outline: 0;
+    text-decoration: none;
+    background-image: none;
+    color: white;
+    border: none;
+    border-width: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    text-shadow: none;
+    margin: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-next-btn:hover:not(:disabled),
+.pwcp-calculator-container.pwcp-modern-design button.pwcp-next-btn:hover:not(:disabled),
+.pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-next-btn:hover:not(:disabled) {
+    background-image: none;
+    box-shadow: 0 2px 8px rgba(132, 76, 169, 0.3);
+    outline: 0;
+    text-shadow: none;
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-next-btn:focus,
+.pwcp-calculator-container.pwcp-modern-design button.pwcp-next-btn:focus,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-next-btn:focus {
+    outline: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    text-shadow: none;
+    background-image: none;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-next-btn:active,
+.pwcp-calculator-container.pwcp-modern-design button.pwcp-next-btn:active,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-next-btn:active {
+    outline: 0;
+    text-shadow: none;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-next-btn:disabled,
+.pwcp-calculator-container.pwcp-modern-design button.pwcp-next-btn:disabled,
+.pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-next-btn:disabled {
+    opacity: 0.68;
+    cursor: not-allowed;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* End Navigation */
+
+
+/* =================================================================
+   8. Form Elements
+   ================================================================= */
+
+.pwcp-form-section {
+    padding: 32px 24px;
+}
+
+.pwcp-field-question {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1C1B1F;
+    text-align: center;
+    margin-bottom: 24px;
+    line-height: 1.5;
+    font-family: 'Roboto', sans-serif;
+}
+
+.pwcp-field-description {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.pwcp-text-center {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.pwcp-field-container {
+    position: relative;
+}
+
+.pwcp-field-step {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.pwcp-required-indicator {
+    color: #ef4444;
+}
+
+/* End Form Elements */
+
+
+/* =================================================================
+   9. Field Types
+   ================================================================= */
+
+/* -----------------------------------------------------------------
+   9.1 Radio Buttons
+   ----------------------------------------------------------------- */
+
+.pwcp-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pwcp-radio-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.pwcp-radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    outline: 0;
+}
+
+.pwcp-radio-option input[type="radio"]:focus {
+    outline: 0;
+    box-shadow: none;
+}
+
+.pwcp-radio-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #FFFBFE;
+    border: 1px solid #E6E0E9;
+    border-width: 1px;
+    border-style: solid;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 400;
+    color: #272727;
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.4;
+    font-family: 'Roboto', sans-serif;
+}
+
+.pwcp-radio-option:hover .pwcp-radio-label {
+    transform: translateY(-1px);
+}
+
+.pwcp-option-text {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+}
+
+.pwcp-radio-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.pwcp-radio-circle::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #6b7280;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pwcp-radio-option input[type="radio"]:checked + .pwcp-radio-label .pwcp-radio-circle::after {
+    opacity: 1;
+}
+
+/* End Radio Buttons */
+
+
+/* -----------------------------------------------------------------
+   9.2 Checkboxes
+   ----------------------------------------------------------------- */
+
+.pwcp-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pwcp-checkbox-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.pwcp-checkbox-option input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    outline: 0;
+}
+
+.pwcp-checkbox-option input[type="checkbox"]:focus {
+    outline: 0;
+    box-shadow: none;
+}
+
+.pwcp-checkbox-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #FFFBFE;
+    border: 1px solid #E6E0E9;
+    border-width: 1px;
+    border-style: solid;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 400;
+    color: #272727;
+    font-size: 17px;
+    line-height: 1.4;
+    font-family: 'Roboto', sans-serif;
+}
+
+.pwcp-checkbox-option:hover .pwcp-checkbox-label {
+    transform: translateY(-1px);
+}
+
+.pwcp-checkbox-square {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    position: relative;
+    margin-right: 16px;
+}
+
+.pwcp-checkbox-square::after {
+    content: '✓';
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+}
+
+.pwcp-checkbox-option input[type="checkbox"]:checked + .pwcp-checkbox-label .pwcp-checkbox-square::after {
+    opacity: 1;
+}
+
+/* End Checkboxes */
+
+
+/* -----------------------------------------------------------------
+   9.3 Number Inputs
+   ----------------------------------------------------------------- */
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input-container {
+    border: 1px solid #79747E;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 8px;
+    padding: 5px 16px;
+    transition: border-color 0.2s ease;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input-container:hover {
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input-container:focus-within {
+    outline: 0;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input,
+.pwcp-calculator-container.pwcp-modern-design input.pwcp-number-input,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input-container input[type="number"] {
+    width: 100%;
+    border: 0;
+    border-width: 0;
+    border-style: none;
+    outline: 0;
+    background: transparent;
+    background-color: transparent;
+    background-image: none;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #1C1B1F;
+    font-family: 'Roboto', sans-serif;
+    padding: 8px 12px; 
+    margin: 0;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input:focus,
+.pwcp-calculator-container.pwcp-modern-design input.pwcp-number-input:focus,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input-container input[type="number"]:focus {
+    border: 0;
+    border-width: 0;
+    border-style: none;
+    outline: 0;
+    box-shadow: none;
+    background-image: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input:hover,
+.pwcp-calculator-container.pwcp-modern-design input.pwcp-number-input:hover,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input-container input[type="number"]:hover {
+    border: 0;
+    border-width: 0;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input::placeholder,
+.pwcp-calculator-container.pwcp-modern-design input.pwcp-number-input::placeholder,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input-container input[type="number"]::placeholder {
+    color: #79747E;
+    opacity: 1; 
+}
+
+/* End Number Inputs */
+
+
+/* -----------------------------------------------------------------
+   9.4 Text Inputs
+   ----------------------------------------------------------------- */
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container {
+    background: #FFFBFE;
+    border: 1px solid #79747E;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 12px;
+    padding: 16px 20px;
+    transition: all 0.2s ease;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container:hover {
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container:focus-within {
+    box-shadow: none;
+    outline: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input,
+.pwcp-calculator-container.pwcp-modern-design input.pwcp-text-input,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container input[type="text"] {
+    width: 100%;
+    border: 0;
+    border-width: 0;
+    border-style: none;
+    outline: 0;
+    background: transparent;
+    background-color: transparent;
+    background-image: none;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: #1C1B1F;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input:focus,
+.pwcp-calculator-container.pwcp-modern-design input.pwcp-text-input:focus,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container input[type="text"]:focus {
+    color: #844CA9;
+    outline: 0;
+    border: 0;
+    border-width: 0;
+    border-style: none;
+    box-shadow: none;
+    background-image: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input:hover,
+.pwcp-calculator-container.pwcp-modern-design input.pwcp-text-input:hover,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container input[type="text"]:hover {
+    border: 0;
+    border-width: 0;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input::placeholder,
+.pwcp-calculator-container.pwcp-modern-design input.pwcp-text-input::placeholder,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container input[type="text"]::placeholder {
+    color: #79747E;
+}
+
+/* End Text Inputs */
+
+/* -----------------------------------------------------------------
+   9.4.1 Textarea Inputs
+   ----------------------------------------------------------------- */
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container textarea.pwcp-textarea {
+    width: 100%;
+    min-height: 100px;
+    max-height: 300px;
+    resize: vertical;
+    border: 0;
+    border-width: 0;
+    border-style: none;
+    outline: 0;
+    background: transparent;
+    background-color: transparent;
+    background-image: none;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: #1C1B1F;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    box-sizing: border-box;
+    box-shadow: none;
+    overflow-y: auto;
+    display: block;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container textarea.pwcp-textarea:focus {
+    outline: 0;
+    border: 0;
+    border-width: 0;
+    border-style: none;
+    box-shadow: none;
+    background-image: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container textarea.pwcp-textarea:hover {
+    border: 0;
+    border-width: 0;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container textarea.pwcp-textarea::placeholder {
+    color: #79747E;
+}
+
+/* Scrollbar styling for textarea */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container textarea.pwcp-textarea::-webkit-scrollbar {
+    width: 6px;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container textarea.pwcp-textarea::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container textarea.pwcp-textarea::-webkit-scrollbar-thumb {
+    background: #918f93;
+    border-radius: 3px;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container textarea.pwcp-textarea::-webkit-scrollbar-thumb:hover {
+    background: #a29ba5;
+}
+
+/* Firefox scrollbar */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container textarea.pwcp-textarea {
+    scrollbar-width: thin;
+    scrollbar-color: #838086 #f1f1f1;
+}
+
+/* End Textarea Inputs */
+
+
+/* -----------------------------------------------------------------
+   9.5 Select Dropdowns
+   ----------------------------------------------------------------- */
+
+.pwcp-select-container {
+    position: relative;
+    background: #FFFBFE;
+    border: 1px solid #79747E;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-container,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-trigger {
+    background: #FFFBFE;
+    background-color: #FFFBFE;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-trigger {
+    background: transparent;
+    background-color: transparent;
+}
+
+/* Text color for unselected state */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-trigger.pwcp-unselected {
+    color: #79747E;
+}
+
+
+.pwcp-select-container:hover {
+    background: #e1ccf0;
+}
+
+.pwcp-select-container.active {
+    border-color: #844CA9;
+    background: #e1ccf0;
+}
+
+.pwcp-select-trigger {
+    width: 100%;
+    border: 0;
+    border-width: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: #1C1B1F;
+    padding: 16px 40px 16px 20px;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+}
+
+.pwcp-select-trigger:focus {
+    outline: 0;
+    border: 0;
+    border-width: 0;
+    box-shadow: none;
+}
+
+.pwcp-select-trigger.placeholder {
+    color: #79747E;
+}
+
+.pwcp-select-display {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.pwcp-select-text {
+    flex: 1;
+    text-align: left;
+}
+
+.pwcp-select-price {
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 500;
+    min-width: 60px;
+    text-align: center;
+    margin-left: 8px;
+    display: none;
+}
+
+.pwcp-select-trigger:not(.placeholder) .pwcp-select-price {
+    display: block;
+}
+
+.pwcp-select-arrow {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #79747E;
+    font-size: 12px;
+    line-height: 1;
+    pointer-events: none;
+    transition: all 0.2s ease;
+}
+
+.pwcp-select-container.active .pwcp-select-arrow {
+    color: #844CA9;
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.pwcp-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    margin-top: 1px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #E6E0E9;
+    border-width: 1px;
+    border-style: solid;
+}
+
+.pwcp-select-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.pwcp-select-dropdown::-webkit-scrollbar {
+    width: 6px;
+}
+
+.pwcp-select-dropdown::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.pwcp-select-dropdown::-webkit-scrollbar-thumb {
+    background: #844CA9;
+    border-radius: 3px;
+}
+
+.pwcp-select-dropdown::-webkit-scrollbar-thumb:hover {
+    background: #6f3d8a;
+}
+
+.pwcp-select-option {
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #1C1B1F;
+    font-family: 'Roboto', sans-serif;
+    outline: 0;
+    border: 0;
+    border-width: 0;
+}
+
+.pwcp-select-option:focus {
+    outline: 0;
+    border: 0;
+    border-width: 0;
+    box-shadow: none;
+}
+
+.pwcp-select-option:hover {
+    outline: 0;
+}
+
+.pwcp-select-option.selected {
+    font-weight: 500;
+}
+
+.pwcp-select-hidden-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.pwcp-select-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-trigger,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-trigger.pwcp-unselected,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-container {
+    cursor: pointer;
+    display: flex;
+    min-height: auto;
+    vertical-align: baseline;
+    background-color: #FFFBFE;
+    opacity: 1;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-trigger {
+    background: transparent;
+    background-color: transparent;
+}
+
+/* End Select Dropdowns */
+
+
+/* -----------------------------------------------------------------
+   9.6 Range Sliders
+   ----------------------------------------------------------------- */
+
+.pwcp-slider-container {
+    padding: 0 20px 20px 20px;
+    background: transparent;
+}
+
+.pwcp-slider-wrapper {
+    position: relative;
+    margin: 16px 0;
+    height: 6px;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider,
+.pwcp-calculator-container.pwcp-modern-design input[type="range"].pwcp-modern-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #E6E0E9;
+    outline: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    border: 0;
+    border-width: 0;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider:focus,
+.pwcp-calculator-container.pwcp-modern-design input[type="range"].pwcp-modern-slider:focus {
+    outline: 0;
+    border: 0;
+    border-width: 0;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider:active,
+.pwcp-calculator-container.pwcp-modern-design input[type="range"].pwcp-modern-slider:active {
+    outline: 0;
+    border: 0;
+    border-width: 0;
+    box-shadow: none;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 0;
+    border-width: 0;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+    outline: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider::-webkit-slider-thumb:focus {
+    outline: 0;
+    border: 0;
+    border-width: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider::-webkit-slider-thumb:active {
+    outline: 0;
+    border: 0;
+    border-width: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 0;
+    border-width: 0;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    -moz-appearance: none;
+    appearance: none;
+    outline: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider::-moz-range-thumb:focus {
+    outline: 0;
+    border: 0;
+    border-width: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider::-moz-range-thumb:active {
+    outline: 0;
+    border: 0;
+    border-width: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: #E6E0E9;
+    border: 0;
+    border-width: 0;
+    outline: 0;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-modern-slider::-moz-focus-outer {
+    border: 0;
+    border-width: 0;
+    outline: 0;
+}
+
+.pwcp-slider-track {
+    position: absolute;
+    left: 2px;
+    height: 6px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.pwcp-slider-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+}
+
+.pwcp-slider-value-container {
+    text-align: center;
+    color: white;
+    border-radius: 6px;
+    min-width: 80px;
+    height: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+}
+
+.pwcp-slider-value {
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 500;
+    color: white;
+    font-family: inherit;
+}
+
+.pwcp-slider-unit {
+    font-size: 11px;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 2px;
+    font-family: inherit;
+}
+
+.pwcp-slider-range {
+    font-size: 12px;
+    line-height: 1.2;
+    color: #79747E;
+    font-weight: 400;
+    font-family: inherit;
+}
+
+/* ---- PWCP slider: consistent vertical alignment across themes ---- */
+
+/* 1) One place to change sizes */
+.pwcp-calculator-container.pwcp-modern-design {
+  --pwcp-track-h: 6px;   /* light grey track height */
+  --pwcp-thumb-d: 14px;  /* thumb diameter */
+}
+
+/* 2) Wrapper provides the alignment plane */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-slider-wrapper{
+  position: relative;
+  height: var(--pwcp-thumb-d);
+  line-height: 0;            /* kill theme line-height bleed */
+}
+
+/* 3) Range input centered on the plane */
+.pwcp-calculator-container.pwcp-modern-design input[type="range"].pwcp-modern-slider{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+  width: 100%;
+  height: var(--pwcp-thumb-d);
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  outline: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 4) Native track uses the shared track height */
+.pwcp-calculator-container.pwcp-modern-design input[type="range"].pwcp-modern-slider::-webkit-slider-runnable-track{
+  height: var(--pwcp-track-h);
+  border-radius: calc(var(--pwcp-track-h)/2);
+  background: #E6E0E9;
+  border: 0;
+  box-shadow: none; 
+
+}
+.pwcp-calculator-container.pwcp-modern-design input[type="range"].pwcp-modern-slider::-moz-range-track{
+  height: var(--pwcp-track-h);
+  border-radius: calc(var(--pwcp-track-h)/2);
+  background: #E6E0E9;
+  border: 0;
+  box-shadow: none;
+}
+
+/* 5) Thumb is centered over the track regardless of sizes */
+.pwcp-calculator-container.pwcp-modern-design input[type="range"].pwcp-modern-slider::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  width: var(--pwcp-thumb-d);
+  height: var(--pwcp-thumb-d);
+  border-radius: 50%;
+  border: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  /* Center: (track - thumb)/2 */
+  margin-top: calc((var(--pwcp-track-h) - var(--pwcp-thumb-d)) / 2);
+}
+.pwcp-calculator-container.pwcp-modern-design input[type="range"].pwcp-modern-slider::-moz-range-thumb{
+  width: var(--pwcp-thumb-d);
+  height: var(--pwcp-thumb-d);
+  border-radius: 50%;
+  border: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+
+/* 6) Your purple progress bar sits on the same axis as the native track */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-slider-track{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);         /* <-- keeps it centered */
+  height: var(--pwcp-track-h);
+  border-radius: calc(var(--pwcp-track-h)/2);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* (Optional) themes sometimes give inputs line-height/margins */
+.pwcp-calculator-container.pwcp-modern-design input[type="range"].pwcp-modern-slider{
+  line-height: 0;
+}
+
+/* End Range Sliders */
+
+/* End Field Types */
+
+/* =================================================================
+   9.7 File Upload Styles
+   ================================================================= */
+
+.pwcp-file-input-container {
+    position: relative;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-file-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.pwcp-file-upload-area {
+    background: #FFFBFE;
+    border: 2px dashed #79747E;
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pwcp-file-upload-area:hover {
+    border-color: #844CA9;
+    background: #F7F2FA;
+}
+
+.pwcp-file-upload-area.pwcp-drag-over {
+    border-color: #844CA9;
+    background: #e1ccf0;
+    transform: scale(1.02);
+}
+
+.pwcp-file-upload-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    color: #79747E;
+}
+
+.pwcp-file-upload-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.pwcp-file-upload-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pwcp-file-upload-main {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1C1B1F;
+    font-family: 'Roboto', sans-serif;
+}
+
+.pwcp-file-upload-hint {
+    font-size: 13px;
+    color: #79747E;
+    font-family: 'Roboto', sans-serif;
+}
+
+.pwcp-file-preview {
+    background: #F7F2FA;
+    border: 1px solid #E6E0E9;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pwcp-file-preview-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.pwcp-file-preview-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: #844CA9;
+}
+
+.pwcp-file-preview-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.pwcp-file-preview-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pwcp-file-preview-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1C1B1F;
+    font-family: 'Roboto', sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pwcp-file-preview-size {
+    font-size: 12px;
+    color: #79747E;
+    font-family: 'Roboto', sans-serif;
+    margin-top: 2px;
+}
+
+.pwcp-file-preview-status {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Roboto', sans-serif;
+}
+
+.pwcp-file-uploading .pwcp-file-preview-status,
+.pwcp-file-uploaded .pwcp-file-preview-status {
+    display: flex;
+}
+
+.pwcp-file-uploading .pwcp-file-preview-status {
+    color: #844CA9;
+}
+
+.pwcp-file-uploading .pwcp-file-preview-status::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border: 2px solid rgba(132, 76, 169, 0.3);
+    border-top-color: #844CA9;
+    border-radius: 50%;
+    animation: pwcp-file-spin 0.7s linear infinite;
+}
+
+.pwcp-file-uploaded .pwcp-file-preview-status {
+    color: #1A7F37;
+}
+
+.pwcp-file-uploaded .pwcp-file-preview-status::before {
+    content: '\2713';
+    font-weight: 700;
+    color: #1A7F37;
+}
+
+@keyframes pwcp-file-spin {
+    to { transform: rotate(360deg); }
+}
+
+.pwcp-file-remove-btn {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #79747E;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.pwcp-file-remove-btn:hover {
+    background: #e1ccf0;
+    color: #844CA9;
+}
+
+.pwcp-file-remove-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.pwcp-file-error {
+    background: #FCE8E6;
+    border: 1px solid #F2B8B5;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+}
+
+.pwcp-file-error-text {
+    color: #B3261E;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pwcp-file-error-text::before {
+    content: '⚠';
+    font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pwcp-file-upload-area {
+        padding: 24px 16px;
+    }
+    
+    .pwcp-file-upload-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 12px;
+    }
+    
+    .pwcp-file-upload-main {
+        font-size: 15px;
+    }
+    
+    .pwcp-file-upload-hint {
+        font-size: 12px;
+    }
+}
+
+/* End File Upload Styles */
+
+
+/* =================================================================
+   10. Price Tags
+   ================================================================= */
+
+.pwcp-price-tag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 500;
+    color: white;
+    min-width: 80px;
+    text-align: center;
+    flex-shrink: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+.pwcp-price-purple { 
+    background: linear-gradient(45deg, #844CA9, #7a4599);
+}
+
+.pwcp-price-blue { 
+    background: linear-gradient(45deg, #1E3A8A, #2563EB);
+}
+
+.pwcp-price-green { 
+    background: #D1FAE5; 
+    color: #065F46;
+}
+
+.pwcp-price-red { 
+    background: linear-gradient(45deg, #DC2626, #EF4444);
+}
+
+.pwcp-price-orange { 
+    background: linear-gradient(45deg, #A05E03, #F59E0B);
+}
+
+/* End Price Tags */
+
+
+/* =================================================================
+   11. Footer Section
+   ================================================================= */
+
+.pwcp-footer-section {
+    padding: 24px;
+    text-align: center;
+    border-radius: 0 0 28px 28px;
+}
+
+.pwcp-price-indicator {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #844CA9;
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.pwcp-price-amount {
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 500;
+    color: #844CA9;
+    font-family: 'Roboto', sans-serif;
+    margin-left: 0;
+}
+
+.pwcp-price-amount.pwcp-updating {
+    color: #7a4599;
+    transition: color 0.2s ease;
+}
+
+.pwcp-progress-text {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #844CA9;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+}
+
+.pwcp-progress-text strong {
+    font-weight: 500;
+}
+
+.pwcp-progress-subtext {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #79747E;
+    margin-top: 8px;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* End Footer Section */
+
+
+/* =================================================================
+   12. Error and Validation
+   ================================================================= */
+
+.pwcp-calculator-error {
+    background: #FCE8E6;
+    border: 1px solid #F2B8B5;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.pwcp-error-message {
+    color: #B3261E;
+    font-weight: 400;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    font-family: 'Roboto', sans-serif;
+}
+
+.pwcp-field-container.pwcp-error .pwcp-radio-label,
+.pwcp-field-container.pwcp-error .pwcp-checkbox-label,
+.pwcp-field-container.pwcp-error .pwcp-number-input-container,
+.pwcp-field-container.pwcp-error .pwcp-text-input-container,
+.pwcp-field-container.pwcp-error .pwcp-select-container,
+.pwcp-field-container.pwcp-error .pwcp-slider-container {
+    border-color: #B3261E;
+}
+
+.pwcp-validation-message {
+    background: #FCE8E6;
+    border: 1px solid #F2B8B5;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    display: none;
+}
+
+.pwcp-validation-message.show {
+    display: block;
+}
+
+.pwcp-validation-text {
+    color: #B3261E;
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+}
+
+/* End Error and Validation */
+
+
+/* =================================================================
+   13. Animations and Transitions
+   ================================================================= */
+
+@keyframes pwcpDropdownSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.pwcp-select-dropdown.active {
+    animation: pwcpDropdownSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* End Animations and Transitions */
+
+
+/* =================================================================
+   14. WooCommerce Integration
+   ================================================================= */
+
+.pwcp-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pwcp-custom-tooltip {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2d3748;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.pwcp-custom-tooltip.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pwcp-tooltip-arrow {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #2d3748;
+}
+
+.pwcp-tooltip-anchor {
+    position: relative;
+}
+
+/* End WooCommerce Integration */
+
+
+/* =================================================================
+   15. Accessibility
+   ================================================================= */
+
+.pwcp-calculator-container input:focus,
+.pwcp-calculator-container button:focus,
+.pwcp-calculator-container select:focus,
+.pwcp-calculator-container textarea:focus {
+    outline: 0;
+}
+
+.pwcp-calculator-container *:focus-visible {
+    outline: 0;
+    box-shadow: none;
+}
+
+.pwcp-encouraging-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.pwcp-encouraging-message.pwcp-msg-one,
+.pwcp-encouraging-message.pwcp-msg-build,
+.pwcp-encouraging-message.pwcp-msg-almost {
+    gap: 6px;
+}
+
+.pwcp-encouraging-title {
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.pwcp-encouraging-message.pwcp-msg-ready .pwcp-encouraging-title,
+.pwcp-encouraging-message.pwcp-msg-one .pwcp-encouraging-title,
+.pwcp-encouraging-message.pwcp-msg-build .pwcp-encouraging-title {
+    color: #f59e0b;
+}
+
+.pwcp-encouraging-message.pwcp-msg-almost .pwcp-encouraging-title {
+    color: #059669;
+}
+
+.pwcp-encouraging-sub {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.pwcp-encouraging-message.pwcp-msg-ready .pwcp-encouraging-sub,
+.pwcp-encouraging-message.pwcp-msg-one .pwcp-encouraging-sub,
+.pwcp-encouraging-message.pwcp-msg-build .pwcp-encouraging-sub {
+    color: #92400e;
+}
+
+.pwcp-encouraging-message.pwcp-msg-almost .pwcp-encouraging-sub {
+    color: #047857;
+}
+
+.pwcp-encouraging-detail {
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: #9ca3af;
+}
+
+.pwcp-encouraging-message.pwcp-msg-almost .pwcp-encouraging-detail {
+    color: #6b7280;
+}
+
+.pwcp-height-measure {
+    position: absolute;
+    visibility: hidden;
+    display: block;
+    left: -9999px;
+}
+
+/* End Accessibility */
+
+
+/* =================================================================
+   16. Enhanced Text Color Protection
+   ================================================================= */
+
+/* Radio Button Text Colors - Increased Specificity */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-radio-group .pwcp-radio-option .pwcp-radio-label {
+    color: #272727;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-radio-group .pwcp-radio-option .pwcp-radio-label .pwcp-option-text span {
+    color: #272727;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-radio-group .pwcp-radio-option input[type="radio"]:checked + .pwcp-radio-label {
+    color: white;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-radio-group .pwcp-radio-option input[type="radio"]:checked + .pwcp-radio-label span {
+    color: white;
+}
+
+/* Checkbox Text Colors - Increased Specificity */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-checkbox-group .pwcp-checkbox-option .pwcp-checkbox-label {
+    color: #272727;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-checkbox-group .pwcp-checkbox-option .pwcp-checkbox-label span {
+    color: #272727;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-checkbox-group .pwcp-checkbox-option input[type="checkbox"]:checked + .pwcp-checkbox-label {
+    color: white;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-checkbox-group .pwcp-checkbox-option input[type="checkbox"]:checked + .pwcp-checkbox-label span {
+    color: white;
+}
+
+/* Dropdown/Select Text Colors - Increased Specificity */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-select-container .pwcp-select-trigger {
+    color: #1C1B1F;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-select-container .pwcp-select-trigger .pwcp-select-text {
+    color: #1C1B1F;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-select-container .pwcp-select-trigger.placeholder {
+    color: #79747E;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-select-container .pwcp-select-trigger.placeholder .pwcp-select-text {
+    color: #79747E;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-select-container .pwcp-select-dropdown .pwcp-select-option {
+    color: #1C1B1F;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-select-container .pwcp-select-dropdown .pwcp-select-option .pwcp-option-label {
+    color: #1C1B1F;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-select-container .pwcp-select-dropdown .pwcp-select-option:hover {
+    color: #FFFFFF;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-select-container .pwcp-select-dropdown .pwcp-select-option:hover .pwcp-option-label {
+    color: #FFFFFF;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-select-container .pwcp-select-dropdown .pwcp-select-option.selected {
+    color: #FFFFFF;
+}
+
+/* Input Field Text Colors - Increased Specificity */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-number-input-container input[type="number"].pwcp-number-input {
+    color: #1C1B1F;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-text-input-container input[type="text"].pwcp-text-input {
+    color: #1C1B1F;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-text-input-container textarea.pwcp-textarea {
+    color: #1C1B1F;
+}
+
+/* Placeholder Text Colors */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-number-input-container input[type="number"].pwcp-number-input::placeholder {
+    color: #79747E;
+    opacity: 1;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-text-input-container input[type="text"].pwcp-text-input::placeholder {
+    color: #79747E;
+    opacity: 1;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-text-input-container textarea.pwcp-textarea::placeholder {
+    color: #79747E;
+    opacity: 1;
+}
+
+/* Price Badge Text Colors */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-radio-option .pwcp-radio-label .pwcp-price-tag,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-checkbox-option .pwcp-checkbox-label .pwcp-price-tag,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-option .pwcp-price-tag,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-trigger .pwcp-select-price {
+    color: #ffffff;
+}
+
+/* Field Question and Description Text */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-form-section .pwcp-field-step .pwcp-field-question {
+    color: #1C1B1F;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-form-section .pwcp-field-step .pwcp-field-description {
+    color: #6b7280;
+}
+
+/* Slider Text Colors */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-slider-container .pwcp-slider-value-container .pwcp-slider-value {
+    color: white;
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-slider-container .pwcp-slider-value-container .pwcp-slider-unit {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.pwcp-calculator-container.pwcp-modern-design .pwcp-field-container .pwcp-slider-container .pwcp-slider-display .pwcp-slider-range {
+    color: #79747E;
+}
+
+/* Universal Text Shadow Prevention */
+.pwcp-calculator-container.pwcp-modern-design .pwcp-radio-label,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-checkbox-label,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-trigger,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-select-option,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-number-input,
+.pwcp-calculator-container.pwcp-modern-design .pwcp-text-input,
+.pwcp-calculator-container.pwcp-modern-design textarea.pwcp-textarea {
+    text-shadow: none;
+}
+
+/* End Enhanced Text Color Protection */
+
+
+/* =================================================================
+   17. Responsive Design (Media Queries)
+   ================================================================= */
+
+@media (max-width: 768px) {
+    .pwcp-calculator-container.pwcp-modern-design {
+        margin: 10px 0;
+        max-width: none;
+        border-radius: 20px;
+    }
+    
+    .pwcp-calculator-header,
+    .pwcp-nav-header,
+    .pwcp-form-section,
+    .pwcp-footer-section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    .pwcp-calculator-title {
+        font-size: 20px;
+    }
+    
+    .pwcp-field-question {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+    
+    .pwcp-radio-label,
+    .pwcp-checkbox-label {
+        padding: 14px 16px;
+    }
+    
+    .pwcp-price-tag {
+        font-size: 11px;
+        padding: 4px 8px;
+        min-width: 70px;
+    }
+    
+    .pwcp-nav-header {
+        flex-direction: row;
+        gap: 8px;
+    }
+    
+    .pwcp-calculator-container.pwcp-modern-design .pwcp-prev-btn,
+    .pwcp-calculator-container.pwcp-modern-design button.pwcp-prev-btn,
+    .pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-prev-btn,
+    .pwcp-calculator-container.pwcp-modern-design .pwcp-next-btn,
+    .pwcp-calculator-container.pwcp-modern-design button.pwcp-next-btn,
+    .pwcp-calculator-container.pwcp-modern-design button[type="button"].pwcp-next-btn {
+        min-width: 70px;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .pwcp-price-amount {
+        font-size: 16px;
+    }
+    
+    .pwcp-select-trigger {
+        padding: 14px 36px 14px 16px;
+        font-size: 15px;
+        min-height: 50px;
+    }
+    
+    .pwcp-select-option {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+    
+    .pwcp-select-dropdown {
+        max-height: 250px;
+    }
+    
+    .pwcp-select-option .pwcp-price-tag {
+        font-size: 11px;
+        padding: 3px 6px;
+        min-width: 50px;
+    }
+    
+    .pwcp-slider-container {
+        padding: 0 16px 16px 16px;
+    }
+
+      .pwcp-calculator-container.pwcp-modern-design .pwcp-text-input-container textarea.pwcp-textarea {
+        min-height: 80px;
+        max-height: 250px;
+        font-size: 15px;
+    }
+    
+    .pwcp-text-input-container {
+        padding: 12px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pwcp-calculator-container *,
+    .pwcp-calculator-container *::before,
+    .pwcp-calculator-container *::after {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.01ms;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .pwcp-calculator-container.pwcp-modern-design {
+        border: 2px solid #000000;
+        border-width: 2px;
+        border-style: solid;
+    }
+    
+    .pwcp-radio-label,
+    .pwcp-checkbox-label,
+    .pwcp-number-input-container,
+    .pwcp-text-input-container,
+    .pwcp-select-container,
+    .pwcp-slider-container {
+        border-color: #000000;
+    }
+    
+    .pwcp-modern-slider {
+        background: #cccccc;
+    }
+}
+
+@media print {
+    .pwcp-calculator-container.pwcp-modern-design {
+        box-shadow: none;
+        border: 1px solid #000000;
+        border-width: 1px;
+        border-style: solid;
+    }
+    
+    .pwcp-nav-header,
+    .pwcp-navigation,
+    .pwcp-btn {
+        display: none;
+    }
+    
+    .pwcp-calculator-header {
+        background: #f5f5f5;
+        color: #000000;
+    }
+    
+    .pwcp-select-dropdown {
+        display: none;
+    }
+}
+
+/* End Responsive Design */
+
+

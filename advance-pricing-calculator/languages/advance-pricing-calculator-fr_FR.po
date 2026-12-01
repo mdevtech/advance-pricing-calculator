@@ -1,0 +1,1603 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Measurement Price & Cost Calculator for WooCommerce\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-07 06:10+0000\n"
+"PO-Revision-Date: 2026-07-07 06:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: French (France)\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.0; wp-7.0; php-8.0.30\n"
+"X-Domain: advance-pricing-calculator"
+
+#. %1$s: stock quantity, %2$s: unit
+#: extendons-price-calculator-front.php:140
+#, php-format
+msgid "%1$s %2$s left in stock"
+msgstr "%1$s %2$s restants en stock"
+
+#. %s: stock quantity
+#: extendons-price-calculator-front.php:147
+#, php-format
+msgid "%s left in stock"
+msgstr "%s en stock"
+
+#. %s is the weight unit (e.g kg, g)
+#: extendons-price-calculator-front.php:465
+#, php-format
+msgid "Required Weight in %s"
+msgstr "Poids requis en %"
+
+#. %s is the area unit (e.g cm , m)
+#: extendons-price-calculator-front.php:477
+#, php-format
+msgid "Required Area in %s"
+msgstr "Surface requise en %"
+
+#. %s is the length unit (e.g meter, square meter)
+#: extendons-price-calculator-front.php:489
+#, php-format
+msgid "Required Length in %s"
+msgstr "Longueur requise en %s"
+
+#. %s is the Incremental length unit (e.g meter , square meter)
+#: extendons-price-calculator-front.php:502
+#, php-format
+msgid "Required Incremental Length in %s"
+msgstr "Longueur incrémentale requise en %s"
+
+#. %s is the volume unit (e.g. cubic meters, liters)
+#: extendons-price-calculator-front.php:515
+#, php-format
+msgid "Required Volume in %s"
+msgstr "Volume requis en %"
+
+#: extendons-price-calculator-front.php:526
+msgid "Total Box"
+msgstr "Boîte totale"
+
+#: extendons-price-calculator-front.php:539
+#: extendons-price-calculator-front.php:564
+#: Include/extendons-price-calculator-variable.php:236
+#: Include/extendons-price-calculator-variable.php:261
+msgid "Area Length"
+msgstr "Longueur de la zone"
+
+#: extendons-price-calculator-front.php:544
+#: extendons-price-calculator-front.php:569
+#: Include/extendons-price-calculator-variable.php:241
+#: Include/extendons-price-calculator-variable.php:266
+msgid "Area Width"
+msgstr "Largeur de la zone"
+
+#: extendons-price-calculator-front.php:550
+#: extendons-price-calculator-front.php:575
+#: extendons-price-calculator-front.php:606
+#: Include/extendons-price-calculator-variable.php:247
+#: Include/extendons-price-calculator-variable.php:303
+#: Include/extendons-price-calculator-variable.php:671
+msgid "Total Area"
+msgstr "Surface totale"
+
+#: extendons-price-calculator-front.php:590
+#: Include/extendons-price-calculator-variable.php:287
+msgid "Volume Length"
+msgstr "Longueur du volume"
+
+#: extendons-price-calculator-front.php:595
+#: Include/extendons-price-calculator-variable.php:292
+msgid "Volume Width"
+msgstr "Largeur du volume"
+
+#: extendons-price-calculator-front.php:600
+#: Include/extendons-price-calculator-variable.php:297
+msgid "Volume height"
+msgstr "Hauteur du volume"
+
+#: extendons-price-calculator-front.php:753
+#: extendons-price-calculator-admin.php:124
+msgid "Pricing Table"
+msgstr "Tableau des prix"
+
+#: extendons-price-calculator-front.php:782
+msgid "Product Pricing Table"
+msgstr "Tableau des prix des produits"
+
+#: extendons-price-calculator-front.php:788
+msgid "Pricing Range"
+msgstr "Gamme de prix"
+
+#: extendons-price-calculator-front.php:791
+#: templates/pricingtable/pricing-table.php:56
+msgid "Regular Price"
+msgstr "Prix régulier"
+
+#: extendons-price-calculator-front.php:794
+#: templates/pricingtable/pricing-table.php:61
+msgid "Sale Price"
+msgstr "Prix de vente"
+
+#: extendons-price-calculator-front.php:806
+msgid "From"
+msgstr "Depuis"
+
+#: extendons-price-calculator-front.php:1258
+msgid "Please complete the pricing before adding to cart."
+msgstr "Veuillez compléter le prix avant d'ajouter au panier."
+
+#. %1$s: quantity to add , %2$s: current stock ,%3$s: quantity in cart
+#: extendons-price-calculator-front.php:1310
+#, php-format
+msgid ""
+"You cannot add %1$s more units. Only %2$s units are in stock and you already "
+"have %3$s in your cart."
+msgstr ""
+"Vous ne pouvez pas ajouter %1$s unités supplémentaires. Seules %2$s unités "
+"sont en stock et vous avez déjà %3$s dans votre panier."
+
+#. %1$s: available units, %2$s: requested units
+#: extendons-price-calculator-front.php:1323
+#, php-format
+msgid "Sorry, only %1$s units are in stock. You requested %2$s units."
+msgstr "Désolé, il ne reste que %1 $ en stock. Vous avez demandé %2 $."
+
+#. %1$s: minimum value, %2$s: maximum value
+#: extendons-price-calculator-front.php:1353
+#, php-format
+msgid "Allowed quantity must be between %1$s and %2$s"
+msgstr "La quantité autorisée doit être comprise entre %1$s et %2$s"
+
+#. %s: minimum quantity value
+#. %s is the minimum quantity required
+#: extendons-price-calculator-front.php:1367
+#: Include/extendons-price-calculator-variable.php:434
+#, php-format
+msgid "You should buy minimum %s quantity!"
+msgstr "Vous devez acheter une quantité minimale de %s !"
+
+#. %s: maximum quantity value
+#. %s is the maximum quantity allowed
+#: extendons-price-calculator-front.php:1382
+#: Include/extendons-price-calculator-variable.php:443
+#, php-format
+msgid "Maximum quantity should not be greater than %s"
+msgstr "La quantité maximale ne doit pas dépasser %s"
+
+#: extendons-price-calculator-front.php:1392
+msgid "Price Calculator Product Successfully added in your cart"
+msgstr "Calculateur de prix Produit ajouté avec succès à votre panier"
+
+#. %s: product name
+#: extendons-price-calculator-front.php:1520
+#, php-format
+msgid ""
+"Not enough stock for \"%s\". No more items can be added — all stock is "
+"already allocated."
+msgstr ""
+"Stock insuffisant pour « %s ». Aucun autre article ne peut être ajouté : "
+"tout le stock est déjà alloué."
+
+#. 1: product name, 2: remaining stock, 3: unit, 4: required per item, 5: unit
+#: extendons-price-calculator-front.php:1529
+#, php-format
+msgid ""
+"Not enough stock to add more to \"%1$s\". Only %2$s%3$s remaining — not "
+"enough for one additional item (%4$s%5$s needed)."
+msgstr ""
+"Stock insuffisant pour ajouter d'autres articles à « %1$s ». Il ne reste que "
+"%2$s%3$s — insuffisant pour un article supplémentaire (il en faut %4$s%5$s)."
+
+#. 1: product name, 2: max additional qty
+#: extendons-price-calculator-front.php:1543
+#, php-format
+msgid ""
+"Not enough stock for \"%1$s\". You can only add %2$d more item to this line"
+msgid_plural ""
+"Not enough stock for \"%1$s\". You can only add %2$d more items to this line"
+msgstr[0] ""
+"Stock insuffisant pour les articles « %1$s ». Vous ne pouvez ajouter que "
+"%2$d articles supplémentaires à cette ligne."
+msgstr[1] ""
+"Stock insuffisant pour les articles « %1$s ». Vous ne pouvez ajouter que "
+"%2$d articles supplémentaires à cette ligne."
+
+#. 1: needed units, 2: unit, 3: available stock, 4: unit, 5: total stock, 6: unit
+#: extendons-price-calculator-front.php:1554
+#, php-format
+msgid "(%1$s%2$s needed, only %3$s%4$s remaining out of %5$s%6$s total stock)."
+msgstr ""
+"(%1$s%2$s nécessaires, il ne reste que %3$s%4$s sur un stock total de "
+"%5$s%6$s)."
+
+#: extendons-price-calculator-front.php:1590
+msgid "Calculate & Buy"
+msgstr "Calculer et acheter"
+
+#. %1$s = product name, %2$s = required amount (e.g. 25.00), %3$s = unit (e.g. " kg", " m²", " boxes"), %4$s = available stock (e.g. 18.50)
+#: extendons-price-calculator-front.php:1729
+#, php-format
+msgid ""
+"Sorry, we don't have enough stock for \"%1$s\". Required: %2$s%3$s, "
+"Available: %4$s%5$s."
+msgstr ""
+"Désolé, nous n'avons pas assez de stock pour « %1$s ». Quantité requise : "
+"%2$s%3$s, Quantité disponible : %4$s%5$s."
+
+#. %s: units of measurement
+#: extendons-price-calculator-front.php:1759
+#, php-format
+msgid "Required Weight %s"
+msgstr "Poids requis %"
+
+#. %s: units of measurement
+#: extendons-price-calculator-front.php:1767
+#, php-format
+msgid "Required Area %s"
+msgstr "Surface requise %s"
+
+#. %s: units of measurement
+#. %s: length unit
+#: extendons-price-calculator-front.php:1776
+#: extendons-price-calculator-front.php:1803
+#: extendons-price-calculator-front.php:1817
+#: extendons-price-calculator-front.php:1830
+#: extendons-price-calculator-front.php:1845
+#, php-format
+msgid "Required Length %s"
+msgstr "Longueur requise %s"
+
+#. %s: units of measurement
+#: extendons-price-calculator-front.php:1783
+#, php-format
+msgid "Required Volume %s"
+msgstr "Volume requis %s"
+
+#: extendons-price-calculator-front.php:1790
+msgid "Required Box"
+msgstr "Boîte obligatoire"
+
+#. %s: units of measurement
+#: extendons-price-calculator-front.php:1800
+#: extendons-price-calculator-front.php:1814
+#: extendons-price-calculator-front.php:1828
+#: extendons-price-calculator-front.php:1843
+#, php-format
+msgid "Total Required Area %s"
+msgstr "Surface totale requise %"
+
+#. %s: width unit
+#: extendons-price-calculator-front.php:1805
+#: extendons-price-calculator-front.php:1819
+#: extendons-price-calculator-front.php:1832
+#: extendons-price-calculator-front.php:1847
+#, php-format
+msgid "Required Width %s"
+msgstr "Largeur requise %s"
+
+#. %s: height unit
+#: extendons-price-calculator-front.php:1849
+#, php-format
+msgid "Required Height %s"
+msgstr "Taille requise %s"
+
+#: extendons-price-calculator-front.php:1889
+msgid " Box"
+msgstr " Boîte"
+
+#. 1: product name, 2: total needed, 3: unit, 4: available stock, 5: unit
+#: extendons-price-calculator-front.php:2049
+#, php-format
+msgid ""
+"Not enough stock for \"%1$s\". Total required across all items in cart: "
+"%2$s%3$s (only %4$s%5$s available). Please reduce quantity before proceeding."
+msgstr ""
+"Stock insuffisant pour « %1$s ». Total requis pour tous les articles du "
+"panier : %2$s%3$s (seulement %4$s%5$s disponibles). Veuillez réduire la "
+"quantité avant de continuer."
+
+#. %s: formatted error message
+#: advance-pricing-calculator.php:212
+#, php-format
+msgid "&nbsp;%s"
+msgstr "%s"
+
+#: extendons-price-calculator-admin.php:70
+#: extendons-price-calculator-admin.php:81
+msgid "Measurement"
+msgstr "Mesures"
+
+#: extendons-price-calculator-admin.php:87
+msgid "Min/Max Quantity & Value"
+msgstr "Quantité et valeur min/max"
+
+#: extendons-price-calculator-admin.php:92
+msgid "Measurement Shortcode"
+msgstr "Code court de mesure"
+
+#: extendons-price-calculator-admin.php:116
+msgid "Measurement Settings"
+msgstr "Paramètres de mesure"
+
+#: extendons-price-calculator-admin.php:138
+msgid "Mesurements"
+msgstr "Mesures"
+
+#: extendons-price-calculator-admin.php:140
+msgid ""
+"Select the product measurement to calculate quantity by or define pricing "
+"within"
+msgstr ""
+"Sélectionnez l'unité de mesure du produit pour calculer la quantité ou "
+"définir le prix."
+
+#: extendons-price-calculator-admin.php:142
+#: templates/measurement/length-fields.php:92
+#: templates/measurement/length-fields.php:144
+#: templates/measurement/area-fieldlw.php:50
+#: templates/measurement/area-fieldlw.php:95
+#: templates/measurement/area-fieldlw.php:190
+#: templates/measurement/area-box-fields.php:79
+#: templates/measurement/area-box-fields.php:116
+#: templates/measurement/area-box-fields.php:140
+#: templates/measurement/volume-fields.php:92
+#: templates/measurement/volumeadv.php:49
+#: templates/measurement/volumeadv.php:85
+#: templates/measurement/volumeadv.php:150
+#: templates/measurement/volumeadv.php:214
+#: templates/measurement/area-fields.php:94
+#: templates/measurement/area-fields.php:146
+#: templates/measurement/weight-fields.php:94
+#: templates/measurement/weight-fields.php:125
+#: templates/measurement/wall.php:50 templates/measurement/wall.php:95
+#: templates/measurement/wall.php:189
+#: templates/measurement/incremental_length.php:59
+#: templates/measurement/incremental_length.php:86
+msgid "None"
+msgstr "Aucun"
+
+#: extendons-price-calculator-admin.php:143
+msgid "Weight"
+msgstr "Poids"
+
+#: extendons-price-calculator-admin.php:144
+msgid "Area"
+msgstr "Zone"
+
+#: extendons-price-calculator-admin.php:145
+msgid "Incremental Length"
+msgstr "Longueur incrémentale"
+
+#: extendons-price-calculator-admin.php:146
+msgid "Length"
+msgstr "Longueur"
+
+#: extendons-price-calculator-admin.php:147
+msgid "Volume"
+msgstr "Volume"
+
+#: extendons-price-calculator-admin.php:148
+msgid "Box Tiles"
+msgstr "Tuiles de boîte"
+
+#: extendons-price-calculator-admin.php:149
+msgid "Area (LxW)"
+msgstr "Surface (L x l)"
+
+#: extendons-price-calculator-admin.php:150
+msgid "Room Walls"
+msgstr "Murs de la pièce"
+
+#: extendons-price-calculator-admin.php:151
+msgid "Volume (LxWxH)"
+msgstr "Volume (L x l x H)"
+
+#: templates/shortcode.php:2
+msgid "📌 Use this shortcode to display the Pricing Table"
+msgstr "📌 Utilisez ce code court pour afficher le tableau des prix"
+
+#: templates/shortcode.php:7
+msgid ""
+"If your single WooCommerce product page is created using a page builder "
+"(Elementor, WPBakery, Divi, etc.), you’ll need to manually insert our "
+"shortcode into the product template to display the WooCommerce pricing "
+"calculator."
+msgstr ""
+"Si votre page produit WooCommerce est créée à l'aide d'un constructeur de "
+"pages (Elementor, WPBakery, Divi, etc.), vous devrez insérer manuellement "
+"notre code court dans le modèle de produit pour afficher le calculateur de "
+"prix WooCommerce."
+
+#: templates/shortcode.php:16
+msgid "Copy"
+msgstr "Copie"
+
+#: templates/min-max-values.php:5 templates/singletemplates/area-lw.php:145
+#: templates/singletemplates/length.php:151
+#: templates/singletemplates/weight.php:126
+#: templates/singletemplates/volumeadv.php:156
+#: templates/singletemplates/volume.php:147
+#: templates/singletemplates/area.php:152
+#: templates/singletemplates/wall.php:143
+#: templates/singletemplates/boxtiles.php:42
+msgid "Price"
+msgstr "Prix"
+
+#: templates/min-max-values.php:7
+msgid "If your quantity not exist in ranges then this price will apply"
+msgstr ""
+"Si votre quantité ne figure pas dans une fourchette, ce prix s'appliquera."
+
+#: templates/min-max-values.php:16
+msgid "Minimum quantity"
+msgstr "quantité minimale"
+
+#: templates/min-max-values.php:18
+msgid "Set Minimum Quanity if you need for this product"
+msgstr ""
+"Définissez une quantité minimale si vous en avez besoin pour ce produit."
+
+#: templates/min-max-values.php:25
+msgid "Maximum quantity"
+msgstr "quantité maximale"
+
+#: templates/min-max-values.php:27
+msgid "Set Maximum Quanity if you need for this product"
+msgstr "Définissez la quantité maximale si nécessaire pour ce produit."
+
+#: templates/fractional-values.php:4 templates/measurement/length-fields.php:57
+#: templates/measurement/area-fieldlw.php:144
+#: templates/measurement/area-fieldlw.php:237
+#: templates/measurement/volume-fields.php:57
+#: templates/measurement/volumeadv.php:105
+#: templates/measurement/volumeadv.php:170
+#: templates/measurement/volumeadv.php:255
+#: templates/measurement/area-fields.php:58
+#: templates/measurement/weight-fields.php:57
+#: templates/measurement/wall.php:144 templates/measurement/wall.php:237
+msgid "Allowed Values"
+msgstr "Valeurs autorisées"
+
+#: templates/fractional-values.php:6
+#: templates/measurement/length-fields.php:120
+#: templates/measurement/area-fieldlw.php:123
+#: templates/measurement/area-fieldlw.php:217
+#: templates/measurement/volume-fields.php:122
+#: templates/measurement/volumeadv.php:235
+#: templates/measurement/area-fields.php:122 templates/measurement/wall.php:123
+#: templates/measurement/wall.php:217
+msgid "Enter comma-separated fractional values (e.g., 1/2, 2/3, 3/4)"
+msgstr ""
+"Saisissez des valeurs fractionnaires séparées par des virgules (par exemple, "
+"1/2, 2/3, 3/4)."
+
+#. %s is the weight unit (e.g kg , g)
+#: Include/extendons-price-calculator-variable.php:174
+msgid "Required Weight in"
+msgstr "Poids requis en"
+
+#. %s is the area unit (e.g meter)
+#: Include/extendons-price-calculator-variable.php:186
+msgid "Required Area in"
+msgstr "Zone requise dans"
+
+#. %s is the length unit (e.g meter ,cm)
+#: Include/extendons-price-calculator-variable.php:198
+msgid "Required Length in"
+msgstr "Longueur requise en"
+
+#. %s is the Incremental length unit (e.g meter , cm)
+#: Include/extendons-price-calculator-variable.php:210
+msgid "Required Incremental Length in "
+msgstr "Longueur incrémentale requise en"
+
+#. %s is the volume unit (e.g. cubic meters, liters)
+#: Include/extendons-price-calculator-variable.php:223
+msgid "Required Volume in"
+msgstr "Volume requis en"
+
+#: Include/extendons-price-calculator-variable.php:272
+#: Include/extendons-price-calculator-variable.php:683
+msgid "Total Wall Area"
+msgstr "Surface totale du mur"
+
+#. 1: quantity trying to add, 2: available stock, 3: already in cart
+#: Include/extendons-price-calculator-variable.php:406
+#, php-format
+msgid ""
+"You cannot add %1$s more units. Only %2$s units in stock and you already "
+"have %3$s in your cart."
+msgstr ""
+"Vous ne pouvez pas ajouter %1$s unités supplémentaires. Seules %2$s unités "
+"sont en stock et vous avez déjà %3$s dans votre panier."
+
+#. %s = available stock quantity (e.g. 12.50)
+#: Include/extendons-price-calculator-variable.php:419
+#, php-format
+msgid "Stock not available. Please enter quantity less than %s"
+msgstr "Produit indisponible. Veuillez saisir une quantité inférieure à %s."
+
+#. %s: product name
+#: Include/extendons-price-calculator-variable.php:510
+msgid ""
+"Not enough stock. No more items can be added to the cart — all of stock are "
+"already in use."
+msgstr ""
+"Stock insuffisant. Aucun autre article ne peut être ajouté au panier : tout "
+"le stock est déjà utilisé."
+
+#. 1: remaining stock, 2: unit, 3: required units, 4: unit
+#: Include/extendons-price-calculator-variable.php:521
+#, php-format
+msgid ""
+"Not enough stock to increase this line. Only %1$s %2$s remaining (requires "
+"%3$s %4$s for one more item)."
+msgstr ""
+"Stock insuffisant pour augmenter la quantité disponible. Il ne reste que "
+"%1$s %2$s (il faut %3$s %4$s pour un article supplémentaire)."
+
+#: Include/extendons-price-calculator-variable.php:528
+msgid "You may be able to add to another line in the cart."
+msgstr ""
+"Vous pourrez peut-être ajouter cet article à une autre ligne de votre panier."
+
+#. %d: max additional qty
+#: Include/extendons-price-calculator-variable.php:538
+msgid "Not enough stock. You can only add %d more item to this line"
+msgid_plural "Not enough stock. You can only add %d more items to this line"
+msgstr[0] ""
+"Stock insuffisant. Vous ne pouvez ajouter que %d articles supplémentaires à "
+"cette ligne."
+msgstr[1] ""
+"Stock insuffisant. Vous ne pouvez ajouter que %d articles supplémentaires à "
+"cette ligne."
+
+#. 1: needed units, 2: unit, 3: available stock, 4: unit, 5: total stock, 6: unit
+#: Include/extendons-price-calculator-variable.php:548
+#, php-format
+msgid ""
+"(%1$s %2$s needed, only %3$s %4$s remaining out of %5$s %6$s total stock)."
+msgstr ""
+"(%1$s %2$s nécessaires, il ne reste que %3$s %4$s sur un stock total de %5$s "
+"%6$s)."
+
+#. %s = minimum required quantity or measurement (e.g. 5, 10.5 m², 2 boxes)
+#: Include/extendons-price-calculator-variable.php:570
+#, php-format
+msgid "Minimum quantity for this variation is %s."
+msgstr "La quantité minimale pour cette variante est de %s."
+
+#. %s = Maximum required quantity or measurement (e.g. 5, 10.5 m², 2 boxes)
+#: Include/extendons-price-calculator-variable.php:579
+#, php-format
+msgid "Maximum quantity for this variation is %s."
+msgstr "La quantité maximale pour cette variante est de %s."
+
+#: Include/extendons-price-calculator-variable.php:629
+msgid "Required Weight"
+msgstr "Poids requis"
+
+#: Include/extendons-price-calculator-variable.php:637
+msgid "Required Area"
+msgstr "Zone requise"
+
+#: Include/extendons-price-calculator-variable.php:645
+#: Include/extendons-price-calculator-variable.php:672
+#: Include/extendons-price-calculator-variable.php:684
+#: Include/extendons-price-calculator-variable.php:697
+msgid "Required Length"
+msgstr "Longueur requise"
+
+#: Include/extendons-price-calculator-variable.php:653
+msgid "Required Incremental Length"
+msgstr "Longueur incrémentale requise"
+
+#: Include/extendons-price-calculator-variable.php:661
+msgid "Required Volume"
+msgstr "Volume requis"
+
+#: Include/extendons-price-calculator-variable.php:673
+#: Include/extendons-price-calculator-variable.php:685
+#: Include/extendons-price-calculator-variable.php:698
+msgid "Required Width"
+msgstr "Largeur requise"
+
+#: Include/extendons-price-calculator-variable.php:696
+msgid "Total Required Volume"
+msgstr "Volume total requis"
+
+#: Include/extendons-price-calculator-variable.php:699
+msgid "Required Height"
+msgstr "Taille requise"
+
+#. 1: product name, 2: total needed, 3: unit, 4: available stock, 5: unit
+#: Include/extendons-price-calculator-variable.php:965
+#, php-format
+msgid ""
+"Not enough stock for \"%1$s\". Total required across all items: %2$s%3$s "
+"(only %4$s%5$s available). Please reduce quantity in your cart."
+msgstr ""
+"Stock insuffisant pour « %1$s ». Total requis pour tous les articles : "
+"%2$s%3$s (seulement %4$s%5$s disponibles). Veuillez réduire la quantité dans "
+"votre panier."
+
+#: Include/extendons-price-calculator-variable-callback.php:33
+msgid "Enter Minimum Quantity"
+msgstr "Saisir la quantité minimale"
+
+#: Include/extendons-price-calculator-variable-callback.php:34
+msgid "Minimum Value Allowed to buy for this variation"
+msgstr "Valeur minimale autorisée pour cet achat"
+
+#: Include/extendons-price-calculator-variable-callback.php:35
+msgid "Minimum Value"
+msgstr "Valeur minimale"
+
+#: Include/extendons-price-calculator-variable-callback.php:43
+msgid "Enter Maximum Quantity"
+msgstr "Saisir la quantité maximale"
+
+#: Include/extendons-price-calculator-variable-callback.php:44
+msgid "Maximum Value Allowed to buy for this variation"
+msgstr "Valeur maximale autorisée pour cette variante"
+
+#: Include/extendons-price-calculator-variable-callback.php:45
+msgid "Maximum Value"
+msgstr "Valeur maximale"
+
+#: templates/variable/pcv_double.php:31 templates/variable/pcv_triple.php:14
+#: templates/singletemplates/area-lw.php:200
+#: templates/singletemplates/length.php:105
+#: templates/singletemplates/volumeadv.php:223
+#: templates/singletemplates/wall.php:201
+msgid "Length should be between "
+msgstr "La longueur doit être comprise entre"
+
+#: templates/variable/pcv_double.php:43 templates/variable/pcv_triple.php:26
+#: templates/singletemplates/area-lw.php:212
+#: templates/singletemplates/length.php:117
+#: templates/singletemplates/volumeadv.php:235
+#: templates/singletemplates/wall.php:213
+msgid "Length should be less than "
+msgstr "La longueur doit être inférieure à"
+
+#: templates/variable/pcv_double.php:51 templates/variable/pcv_triple.php:35
+#: templates/singletemplates/area-lw.php:221
+#: templates/singletemplates/length.php:126
+#: templates/singletemplates/volumeadv.php:244
+#: templates/singletemplates/wall.php:222
+msgid "Length should be greater than "
+msgstr "La longueur doit être supérieure à"
+
+#: templates/variable/pcv_double.php:63 templates/variable/pcv_triple.php:49
+#: templates/singletemplates/area-lw.php:235
+#: templates/singletemplates/volumeadv.php:258
+#: templates/singletemplates/wall.php:236
+msgid "Width should be between "
+msgstr "La largeur doit être comprise entre"
+
+#: templates/variable/pcv_double.php:75 templates/variable/pcv_triple.php:61
+#: templates/singletemplates/area-lw.php:247
+#: templates/singletemplates/volumeadv.php:270
+#: templates/singletemplates/wall.php:248
+msgid "Width should be less than "
+msgstr "La largeur doit être inférieure à"
+
+#: templates/variable/pcv_double.php:85 templates/variable/pcv_triple.php:70
+#: templates/singletemplates/area-lw.php:257
+#: templates/singletemplates/volumeadv.php:279
+#: templates/singletemplates/wall.php:257
+msgid "Width should be greater than "
+msgstr "La largeur doit être supérieure à"
+
+#: templates/variable/pcv_double.php:266 templates/variable/pcv_triple.php:294
+#: templates/singletemplates/incr-length.php:100
+msgid "Product Price"
+msgstr "Prix du produit"
+
+#. 1: Measurement type 2: Minimum measurement 3: Maximum measurement 4: Measurement unit
+#: templates/variable/pcv_single.php:18
+#, php-format
+msgid "%1$s should be between %2$s to %3$s%4$s"
+msgstr "%1$s devrait se situer entre %2$s et %3$s%4$s"
+
+#. 1: Measurement type 2: Maximum measurement 3: Measurement unit
+#: templates/variable/pcv_single.php:21
+#, php-format
+msgid "%1$s should be less than %2$s%3$s"
+msgstr "%1$s devrait être inférieur à %2$s%3$s"
+
+#. 1: Measurement type 2: Minimum measurement 3: Measurement unit
+#: templates/variable/pcv_single.php:24
+#, php-format
+msgid "%1$s should be greater than %2$s%3$s"
+msgstr "%1$s devrait être supérieur à %2$s%3$s"
+
+#: templates/variable/pcv_single.php:234
+#: templates/singletemplates/length.php:138
+#: templates/singletemplates/weight.php:113
+#: templates/singletemplates/volume.php:134
+#: templates/singletemplates/area.php:139
+#: templates/singletemplates/incr-length.php:87
+msgid "Output Unit"
+msgstr "Unité de sortie"
+
+#: templates/variable/pcv_single.php:247
+msgid "Total Price"
+msgstr "Prix total"
+
+#: templates/variable/pcv_single.php:262
+#: templates/singletemplates/incr-length.php:116
+msgid "This product can be bought in lengths multiple of "
+msgstr "Ce produit peut être acheté en longueurs multiples de"
+
+#: templates/variable/pcv_triple.php:84
+#: templates/singletemplates/volumeadv.php:293
+msgid "Height should be between "
+msgstr "La hauteur doit être comprise entre"
+
+#: templates/variable/pcv_triple.php:96
+#: templates/singletemplates/volumeadv.php:305
+msgid "Height should be less than "
+msgstr "La hauteur doit être inférieure à"
+
+#: templates/variable/pcv_triple.php:106
+#: templates/singletemplates/volumeadv.php:314
+msgid "Height should be greater than "
+msgstr "La hauteur doit être supérieure à"
+
+#: templates/pricingtable/pricing-table.php:2
+msgid "Success!"
+msgstr "Succès!"
+
+#: templates/pricingtable/pricing-table.php:2
+msgid "One of your saved form field was deleted."
+msgstr "Un des champs de votre formulaire enregistré a été supprimé."
+
+#: templates/pricingtable/pricing-table.php:11
+msgid "Replace Variation Price?"
+msgstr "Remplacer le prix de la variante ?"
+
+#: templates/pricingtable/pricing-table.php:12
+msgid ""
+"Check this if you want to replace the variation price with the range price."
+msgstr ""
+"Cochez cette case si vous souhaitez remplacer le prix de la variation par le "
+"prix de la fourchette."
+
+#: templates/pricingtable/pricing-table.php:21
+msgid "Measurement Range"
+msgstr "Plage de mesure"
+
+#: templates/pricingtable/pricing-table.php:24
+msgid "Price Per Unit"
+msgstr "Prix unitaire"
+
+#: templates/pricingtable/pricing-table.php:27
+msgid "Sale Price Per Unit"
+msgstr "Prix de vente unitaire"
+
+#: templates/pricingtable/pricing-table.php:30
+msgid "Action"
+msgstr "Action"
+
+#: templates/pricingtable/pricing-table.php:50
+msgid "Start Range"
+msgstr "Plage de départ"
+
+#: templates/pricingtable/pricing-table.php:51
+msgid "End Range"
+msgstr "Gamme de fin"
+
+#: templates/pricingtable/pricing-table.php:67
+msgid "Delete"
+msgstr "Supprimer"
+
+#: templates/pricingtable/pricing-table.php:82
+msgid "Add New Row"
+msgstr "Ajouter une nouvelle ligne"
+
+#: templates/singletemplates/area-lw.php:53
+#: templates/singletemplates/area-lw.php:113
+#: templates/singletemplates/length.php:73
+#: templates/singletemplates/volumeadv.php:124
+#: templates/singletemplates/volume.php:72
+#: templates/singletemplates/area.php:75 templates/singletemplates/wall.php:51
+#: templates/singletemplates/wall.php:111
+msgid "Select fraction"
+msgstr "Sélectionnez une fraction"
+
+#: templates/singletemplates/weight.php:80
+msgid "weight should be between "
+msgstr "Le poids devrait se situer entre"
+
+#: templates/singletemplates/weight.php:92
+msgid "weight should be less than "
+msgstr "le poids doit être inférieur à"
+
+#: templates/singletemplates/weight.php:101
+msgid "weight should be greater than "
+msgstr "le poids doit être supérieur à"
+
+#: templates/singletemplates/volume.php:102
+msgid "Volume should be between "
+msgstr "Le volume devrait se situer entre"
+
+#: templates/singletemplates/volume.php:114
+msgid "Volume should be less than "
+msgstr "Le volume doit être inférieur à"
+
+#: templates/singletemplates/volume.php:123
+msgid "Volume should be greater than "
+msgstr "Le volume doit être supérieur à"
+
+#: templates/singletemplates/area.php:107
+msgid "area should be between "
+msgstr "La zone devrait se situer entre"
+
+#: templates/singletemplates/area.php:119
+msgid "area should be less than "
+msgstr "la surface doit être inférieure à"
+
+#: templates/singletemplates/area.php:128
+msgid "area should be greater than "
+msgstr "la surface doit être supérieure à"
+
+#: templates/singletemplates/incr-length.php:52
+msgid "Incrementnal Length should be between "
+msgstr "La longueur incrémentale doit être comprise entre"
+
+#: templates/singletemplates/incr-length.php:64
+msgid "Incrementnal Length should be less than "
+msgstr "La longueur incrémentale doit être inférieure à"
+
+#: templates/singletemplates/incr-length.php:74
+msgid "Incrementnal Length should be greater than "
+msgstr "La longueur incrémentale doit être supérieure à"
+
+#: templates/measurement/length-fields.php:4
+#: templates/measurement/area-fieldlw.php:4
+#: templates/measurement/area-box-fields.php:4
+#: templates/measurement/volume-fields.php:4
+#: templates/measurement/volumeadv.php:4
+#: templates/measurement/area-fields.php:4
+#: templates/measurement/weight-fields.php:4 templates/measurement/wall.php:4
+#: templates/measurement/incremental_length.php:4
+msgid "Enable/Disable"
+msgstr "Activer/Désactiver"
+
+#: templates/measurement/length-fields.php:5
+#: templates/measurement/area-fieldlw.php:5
+#: templates/measurement/area-box-fields.php:5
+#: templates/measurement/volume-fields.php:5
+#: templates/measurement/volumeadv.php:5
+#: templates/measurement/area-fields.php:5
+#: templates/measurement/weight-fields.php:5 templates/measurement/wall.php:5
+#: templates/measurement/incremental_length.php:5
+msgid ""
+"Check this box to display per-unit pricing and enable calculated price fields"
+msgstr ""
+"Cochez cette case pour afficher le prix unitaire et activer les champs de "
+"prix calculés"
+
+#: templates/measurement/length-fields.php:13
+msgid "Length Pricing Label"
+msgstr "Étiquette de prix de longueur"
+
+#: templates/measurement/length-fields.php:16
+#: templates/measurement/area-fieldlw.php:16
+#: templates/measurement/area-box-fields.php:45
+#: templates/measurement/volume-fields.php:16
+#: templates/measurement/volumeadv.php:16
+#: templates/measurement/area-fields.php:16
+#: templates/measurement/weight-fields.php:15 templates/measurement/wall.php:16
+msgid "Label to display next to the product price (defaults to pricing unit)"
+msgstr ""
+"Étiquette à afficher à côté du prix du produit (par défaut : unité de prix)"
+
+#. %1$s = clickable [square], %2$s = clickable [cube] – do NOT translate the tags themselves
+#: templates/measurement/length-fields.php:23
+#: templates/measurement/area-fieldlw.php:23
+#: templates/measurement/area-box-fields.php:53
+#: templates/measurement/volume-fields.php:23
+#: templates/measurement/volumeadv.php:23
+#: templates/measurement/area-fields.php:23
+#: templates/measurement/weight-fields.php:22 templates/measurement/wall.php:23
+#, php-format
+msgid "Insert: %1$s or %2$s for values like (m³,m²)"
+msgstr "Insérer : %1$s ou %2$s pour les valeurs telles que (m³,m²)"
+
+#: templates/measurement/length-fields.php:36
+#: templates/measurement/area-fieldlw.php:82
+#: templates/measurement/area-box-fields.php:103
+#: templates/measurement/volumeadv.php:72 templates/measurement/wall.php:82
+msgid "Length Label"
+msgstr "Étiquette de longueur"
+
+#: templates/measurement/length-fields.php:38
+msgid "Length input field label to display on the frontend"
+msgstr "Étiquette du champ de saisie de longueur à afficher sur le frontend"
+
+#: templates/measurement/length-fields.php:44
+#: templates/measurement/area-fieldlw.php:131
+#: templates/measurement/area-fieldlw.php:224
+#: templates/measurement/volume-fields.php:44
+#: templates/measurement/volumeadv.php:92
+#: templates/measurement/volumeadv.php:157
+#: templates/measurement/volumeadv.php:242
+#: templates/measurement/area-fields.php:45
+#: templates/measurement/weight-fields.php:44
+#: templates/measurement/wall.php:131 templates/measurement/wall.php:224
+msgid "Input Entry Type"
+msgstr "Type de saisie"
+
+#: templates/measurement/length-fields.php:47
+#: templates/measurement/area-fieldlw.php:134
+#: templates/measurement/area-fieldlw.php:227
+#: templates/measurement/volume-fields.php:47
+#: templates/measurement/volumeadv.php:95
+#: templates/measurement/volumeadv.php:160
+#: templates/measurement/volumeadv.php:245
+#: templates/measurement/area-fields.php:48
+#: templates/measurement/weight-fields.php:47
+#: templates/measurement/wall.php:134 templates/measurement/wall.php:227
+msgid ""
+"Select the method customers use to enter their values, either free-form "
+"input or restricted options."
+msgstr ""
+"Sélectionnez la méthode utilisée par les clients pour saisir leurs valeurs : "
+"saisie libre ou options restreintes."
+
+#: templates/measurement/length-fields.php:49
+#: templates/measurement/area-fieldlw.php:136
+#: templates/measurement/area-fieldlw.php:229
+#: templates/measurement/volume-fields.php:49
+#: templates/measurement/volumeadv.php:97
+#: templates/measurement/volumeadv.php:162
+#: templates/measurement/volumeadv.php:247
+#: templates/measurement/area-fields.php:50
+#: templates/measurement/weight-fields.php:49
+#: templates/measurement/wall.php:136 templates/measurement/wall.php:229
+msgid "Free-form Fractional Input"
+msgstr "Entrée fractionnaire libre"
+
+#: templates/measurement/length-fields.php:50
+#: templates/measurement/area-fieldlw.php:137
+#: templates/measurement/area-fieldlw.php:230
+#: templates/measurement/volume-fields.php:50
+#: templates/measurement/volumeadv.php:98
+#: templates/measurement/volumeadv.php:163
+#: templates/measurement/volumeadv.php:248
+#: templates/measurement/area-fields.php:51
+#: templates/measurement/weight-fields.php:50
+#: templates/measurement/wall.php:137 templates/measurement/wall.php:230
+msgid "Limited Fractional Options"
+msgstr "Options fractionnaires limitées"
+
+#: templates/measurement/length-fields.php:59
+#: templates/measurement/area-fieldlw.php:146
+#: templates/measurement/area-fieldlw.php:239
+#: templates/measurement/volume-fields.php:59
+#: templates/measurement/volumeadv.php:107
+#: templates/measurement/volumeadv.php:172
+#: templates/measurement/volumeadv.php:257
+#: templates/measurement/area-fields.php:60
+#: templates/measurement/weight-fields.php:59
+#: templates/measurement/wall.php:146 templates/measurement/wall.php:239
+msgid "Enter the Allowed Values (comma-separated). Example: 0.25, 0.5, 0.75, 1"
+msgstr ""
+"Saisissez les valeurs autorisées (séparées par des virgules). Exemple : 0,"
+"25 ; 0,5 ; 0,75 ; 1"
+
+#: templates/measurement/length-fields.php:67
+#: templates/measurement/area-fieldlw.php:153
+#: templates/measurement/area-fieldlw.php:246
+#: templates/measurement/volume-fields.php:67
+#: templates/measurement/volumeadv.php:115
+#: templates/measurement/volumeadv.php:179
+#: templates/measurement/volumeadv.php:264
+#: templates/measurement/area-fields.php:67
+#: templates/measurement/weight-fields.php:69
+#: templates/measurement/wall.php:153 templates/measurement/wall.php:246
+#: templates/measurement/incremental_length.php:36
+msgid "Min Measurement"
+msgstr "Mesure minimale"
+
+#: templates/measurement/length-fields.php:69
+#: templates/measurement/area-fieldlw.php:155
+#: templates/measurement/area-fieldlw.php:248
+#: templates/measurement/volume-fields.php:69
+#: templates/measurement/volumeadv.php:117
+#: templates/measurement/volumeadv.php:181
+#: templates/measurement/volumeadv.php:266
+#: templates/measurement/area-fields.php:69
+#: templates/measurement/weight-fields.php:71
+#: templates/measurement/wall.php:155 templates/measurement/wall.php:248
+#: templates/measurement/incremental_length.php:38
+msgid "set minimum measurement to restrict the user on frontend"
+msgstr ""
+"définir une mesure minimale pour restreindre l'utilisateur sur le frontend"
+
+#: templates/measurement/length-fields.php:77
+#: templates/measurement/area-fieldlw.php:163
+#: templates/measurement/area-fieldlw.php:256
+#: templates/measurement/volume-fields.php:77
+#: templates/measurement/volumeadv.php:125
+#: templates/measurement/volumeadv.php:189
+#: templates/measurement/volumeadv.php:274
+#: templates/measurement/area-fields.php:78
+#: templates/measurement/weight-fields.php:79
+#: templates/measurement/wall.php:163 templates/measurement/wall.php:256
+#: templates/measurement/incremental_length.php:45
+msgid "Max Measurement"
+msgstr "Mesure maximale"
+
+#: templates/measurement/length-fields.php:79
+#: templates/measurement/area-fieldlw.php:165
+#: templates/measurement/area-fieldlw.php:258
+#: templates/measurement/volume-fields.php:79
+#: templates/measurement/volumeadv.php:127
+#: templates/measurement/volumeadv.php:191
+#: templates/measurement/volumeadv.php:276
+#: templates/measurement/area-fields.php:80
+#: templates/measurement/weight-fields.php:81
+#: templates/measurement/wall.php:165 templates/measurement/wall.php:258
+#: templates/measurement/incremental_length.php:47
+msgid "set maximum measurement to restrict the user on frontend"
+msgstr "Définir une mesure maximale pour limiter l'utilisateur sur le frontend"
+
+#: templates/measurement/length-fields.php:88
+msgid "Length Input Unit"
+msgstr "Unité d'entrée de longueur"
+
+#: templates/measurement/length-fields.php:90
+#: templates/measurement/volume-fields.php:90
+#: templates/measurement/area-fields.php:92
+#: templates/measurement/weight-fields.php:92
+#: templates/measurement/incremental_length.php:57
+msgid "Unit to define Input pricing in"
+msgstr "Unité permettant de définir la tarification des intrants dans"
+
+#: templates/measurement/length-fields.php:93
+#: templates/measurement/length-fields.php:145
+#: templates/measurement/area-fieldlw.php:96
+#: templates/measurement/area-fieldlw.php:191 templates/measurement/wall.php:96
+#: templates/measurement/wall.php:190
+msgid "mm"
+msgstr "mm"
+
+#: templates/measurement/length-fields.php:94
+#: templates/measurement/length-fields.php:146
+#: templates/measurement/area-fieldlw.php:97
+#: templates/measurement/area-fieldlw.php:192 templates/measurement/wall.php:97
+#: templates/measurement/wall.php:191
+msgid "cm"
+msgstr "cm"
+
+#: templates/measurement/length-fields.php:95
+#: templates/measurement/length-fields.php:147
+#: templates/measurement/area-fieldlw.php:98
+#: templates/measurement/area-fieldlw.php:193
+#: templates/measurement/area-box-fields.php:118
+#: templates/measurement/area-box-fields.php:142
+#: templates/measurement/wall.php:98 templates/measurement/wall.php:192
+#: templates/measurement/incremental_length.php:60
+#: templates/measurement/incremental_length.php:87
+msgid "m"
+msgstr "m"
+
+#: templates/measurement/length-fields.php:96
+#: templates/measurement/length-fields.php:148
+#: templates/measurement/area-fieldlw.php:99
+#: templates/measurement/area-fieldlw.php:194 templates/measurement/wall.php:99
+#: templates/measurement/wall.php:193
+msgid "km"
+msgstr "km"
+
+#: templates/measurement/length-fields.php:97
+#: templates/measurement/length-fields.php:149
+#: templates/measurement/area-fieldlw.php:100
+#: templates/measurement/area-fieldlw.php:195
+#: templates/measurement/volumeadv.php:215 templates/measurement/wall.php:100
+#: templates/measurement/wall.php:194
+msgid "in"
+msgstr "dans"
+
+#: templates/measurement/length-fields.php:98
+#: templates/measurement/length-fields.php:150
+#: templates/measurement/area-fieldlw.php:101
+#: templates/measurement/area-fieldlw.php:196
+#: templates/measurement/area-box-fields.php:117
+#: templates/measurement/area-box-fields.php:141
+#: templates/measurement/volumeadv.php:86
+#: templates/measurement/volumeadv.php:151 templates/measurement/wall.php:101
+#: templates/measurement/wall.php:195
+#: templates/measurement/incremental_length.php:61
+#: templates/measurement/incremental_length.php:88
+msgid "ft"
+msgstr "pieds"
+
+#: templates/measurement/length-fields.php:99
+#: templates/measurement/length-fields.php:151
+#: templates/measurement/area-fieldlw.php:102
+#: templates/measurement/area-fieldlw.php:197
+#: templates/measurement/wall.php:102 templates/measurement/wall.php:196
+#: templates/measurement/incremental_length.php:62
+#: templates/measurement/incremental_length.php:89
+msgid "yd"
+msgstr "yd"
+
+#: templates/measurement/length-fields.php:100
+#: templates/measurement/length-fields.php:152
+#: templates/measurement/area-fieldlw.php:103
+#: templates/measurement/area-fieldlw.php:198
+#: templates/measurement/wall.php:103 templates/measurement/wall.php:197
+msgid "mi"
+msgstr "mi"
+
+#: templates/measurement/length-fields.php:109
+#: templates/measurement/area-fieldlw.php:112
+#: templates/measurement/area-fieldlw.php:206
+#: templates/measurement/volume-fields.php:111
+#: templates/measurement/volumeadv.php:224
+#: templates/measurement/area-fields.php:111 templates/measurement/wall.php:112
+#: templates/measurement/wall.php:206
+msgid "Enable fractional values"
+msgstr "Activer les valeurs fractionnaires"
+
+#: templates/measurement/length-fields.php:110
+#: templates/measurement/area-fieldlw.php:113
+#: templates/measurement/area-fieldlw.php:207
+#: templates/measurement/volumeadv.php:225 templates/measurement/wall.php:113
+#: templates/measurement/wall.php:207
+msgid "Allow inch measurements with selectable fractions (e.g., 25 + 1/2)."
+msgstr ""
+"Autoriser les mesures en pouces avec des fractions sélectionnables (par "
+"exemple, 25 + 1/2)."
+
+#: templates/measurement/length-fields.php:118
+#: templates/measurement/area-fieldlw.php:121
+#: templates/measurement/area-fieldlw.php:215
+#: templates/measurement/volume-fields.php:120
+#: templates/measurement/volumeadv.php:233
+#: templates/measurement/area-fields.php:120 templates/measurement/wall.php:121
+#: templates/measurement/wall.php:215
+msgid "Allowed Inches Values"
+msgstr "Valeurs en pouces autorisées"
+
+#. %s: units
+#: templates/measurement/length-fields.php:127
+#: templates/measurement/length-fields.php:129
+#: templates/measurement/area-fieldlw.php:66
+#: templates/measurement/area-fieldlw.php:68
+#: templates/measurement/area-box-fields.php:87
+#: templates/measurement/area-box-fields.php:89
+#: templates/measurement/volume-fields.php:129
+#: templates/measurement/volume-fields.php:131
+#: templates/measurement/volumeadv.php:56
+#: templates/measurement/volumeadv.php:58
+#: templates/measurement/area-fields.php:129
+#: templates/measurement/area-fields.php:131
+#: templates/measurement/weight-fields.php:106
+#: templates/measurement/weight-fields.php:108
+#: templates/measurement/wall.php:66 templates/measurement/wall.php:68
+#: templates/measurement/incremental_length.php:68
+#: templates/measurement/incremental_length.php:70
+msgid ""
+"Manage product stock based on the unit in which it is being sold. If "
+"unchecked, stock will be managed by default WooCommerce quantity."
+msgstr ""
+"Gérez les stocks en fonction de l'unité de vente. Si cette option n'est pas "
+"cochée, les stocks seront gérés par défaut selon la quantité WooCommerce."
+
+#: templates/measurement/length-fields.php:134
+#: templates/measurement/area-fieldlw.php:73
+#: templates/measurement/area-box-fields.php:94
+#: templates/measurement/volume-fields.php:136
+#: templates/measurement/volumeadv.php:63
+#: templates/measurement/area-fields.php:136
+#: templates/measurement/weight-fields.php:113
+#: templates/measurement/wall.php:73
+#: templates/measurement/incremental_length.php:75
+msgid "Manage stock"
+msgstr "Gérer les stocks"
+
+#: templates/measurement/length-fields.php:140
+msgid "Length Output Unit"
+msgstr "Unité de sortie de longueur"
+
+#: templates/measurement/length-fields.php:142
+#: templates/measurement/area-fields.php:144
+#: templates/measurement/weight-fields.php:123
+#: templates/measurement/incremental_length.php:84
+msgid "Unit to define OutPut pricing in"
+msgstr "Unité permettant de définir la tarification de la production dans"
+
+#: templates/measurement/length-fields.php:162
+#: templates/measurement/area-fieldlw.php:270
+#: templates/measurement/area-box-fields.php:155
+#: templates/measurement/volume-fields.php:146
+#: templates/measurement/volumeadv.php:288
+#: templates/measurement/area-fields.php:164
+#: templates/measurement/weight-fields.php:141
+#: templates/measurement/wall.php:272
+#: templates/measurement/incremental_length.php:99
+msgid "By Clicking this you can rest this product to normal..!"
+msgstr ""
+"En cliquant ici, vous pouvez réinitialiser ce produit à son état normal !"
+
+#: templates/measurement/length-fields.php:164
+#: templates/measurement/area-fieldlw.php:272
+#: templates/measurement/area-box-fields.php:157
+#: templates/measurement/volume-fields.php:148
+#: templates/measurement/volumeadv.php:290
+#: templates/measurement/area-fields.php:166
+#: templates/measurement/weight-fields.php:143
+#: templates/measurement/wall.php:274
+#: templates/measurement/incremental_length.php:101
+msgid " Reset to Normal"
+msgstr "Réinitialiser à la normale"
+
+#: templates/measurement/area-fieldlw.php:13
+#: templates/measurement/area-box-fields.php:43
+#: templates/measurement/volumeadv.php:13 templates/measurement/wall.php:13
+msgid "Pricing Label"
+msgstr "Étiquette de prix"
+
+#: templates/measurement/area-fieldlw.php:37
+#: templates/measurement/area-box-fields.php:66
+#: templates/measurement/volumeadv.php:36 templates/measurement/wall.php:37
+msgid "Label"
+msgstr "Étiquette"
+
+#: templates/measurement/area-fieldlw.php:39
+#: templates/measurement/area-box-fields.php:68
+#: templates/measurement/area-fields.php:38 templates/measurement/wall.php:39
+msgid "Area input field label to display on the frontend"
+msgstr "Étiquette du champ de saisie à afficher sur l'interface utilisateur"
+
+#: templates/measurement/area-fieldlw.php:46
+#: templates/measurement/area-box-fields.php:75
+#: templates/measurement/volumeadv.php:45 templates/measurement/wall.php:46
+msgid "Pricing Unit"
+msgstr "Unité de tarification"
+
+#: templates/measurement/area-fieldlw.php:48
+#: templates/measurement/area-box-fields.php:77
+#: templates/measurement/volumeadv.php:47 templates/measurement/wall.php:48
+msgid "Unit to define pricing in"
+msgstr "Unité permettant de définir la tarification dans"
+
+#: templates/measurement/area-fieldlw.php:51
+#: templates/measurement/area-fields.php:95
+#: templates/measurement/area-fields.php:147 templates/measurement/wall.php:51
+msgid "sq mm"
+msgstr "mm²"
+
+#: templates/measurement/area-fieldlw.php:52
+#: templates/measurement/area-fields.php:96
+#: templates/measurement/area-fields.php:148 templates/measurement/wall.php:52
+msgid "sq cm"
+msgstr "cm²"
+
+#: templates/measurement/area-fieldlw.php:53
+#: templates/measurement/area-fields.php:97
+#: templates/measurement/area-fields.php:149 templates/measurement/wall.php:53
+msgid "sq m"
+msgstr "m²"
+
+#: templates/measurement/area-fieldlw.php:54 templates/measurement/wall.php:54
+msgid "ha"
+msgstr "Ha"
+
+#: templates/measurement/area-fieldlw.php:55
+#: templates/measurement/area-fields.php:98
+#: templates/measurement/area-fields.php:150 templates/measurement/wall.php:55
+msgid "sq km"
+msgstr "km²"
+
+#: templates/measurement/area-fieldlw.php:56
+#: templates/measurement/area-fields.php:99
+#: templates/measurement/area-fields.php:151 templates/measurement/wall.php:56
+msgid "sq. in."
+msgstr "pouces carrés"
+
+#: templates/measurement/area-fieldlw.php:57
+#: templates/measurement/area-box-fields.php:80
+#: templates/measurement/area-fields.php:100
+#: templates/measurement/area-fields.php:152 templates/measurement/wall.php:57
+msgid "sq. ft."
+msgstr "pieds carrés"
+
+#: templates/measurement/area-fieldlw.php:58
+#: templates/measurement/area-fields.php:101
+#: templates/measurement/area-fields.php:153 templates/measurement/wall.php:58
+msgid "sq. yd."
+msgstr "verge carrée"
+
+#: templates/measurement/area-fieldlw.php:59 templates/measurement/wall.php:59
+msgid "acs"
+msgstr "acs"
+
+#: templates/measurement/area-fieldlw.php:60
+#: templates/measurement/area-fields.php:102
+#: templates/measurement/area-fields.php:154 templates/measurement/wall.php:60
+msgid "sq. mi."
+msgstr "milles carrés"
+
+#: templates/measurement/area-fieldlw.php:84
+#: templates/measurement/area-box-fields.php:105
+#: templates/measurement/volumeadv.php:74 templates/measurement/wall.php:84
+msgid "Wall length input field label to display on the frontend"
+msgstr ""
+"Étiquette du champ de saisie de la longueur du mur à afficher sur "
+"l'interface utilisateur"
+
+#: templates/measurement/area-fieldlw.php:91
+#: templates/measurement/area-box-fields.php:112
+#: templates/measurement/volumeadv.php:81 templates/measurement/wall.php:91
+msgid "Length Units"
+msgstr "Unités de longueur"
+
+#: templates/measurement/area-fieldlw.php:93
+#: templates/measurement/area-box-fields.php:114
+#: templates/measurement/volumeadv.php:83 templates/measurement/wall.php:93
+msgid "The frontend wall length input field unit"
+msgstr "L'unité de champ d'entrée de longueur de paroi avant"
+
+#: templates/measurement/area-fieldlw.php:177
+#: templates/measurement/area-box-fields.php:127
+#: templates/measurement/volumeadv.php:137 templates/measurement/wall.php:176
+msgid "Width Label"
+msgstr "Étiquette de largeur"
+
+#: templates/measurement/area-fieldlw.php:179
+#: templates/measurement/area-fieldlw.php:188
+#: templates/measurement/area-box-fields.php:129
+#: templates/measurement/area-box-fields.php:138
+#: templates/measurement/volumeadv.php:139
+#: templates/measurement/volumeadv.php:148
+#: templates/measurement/volumeadv.php:203
+#: templates/measurement/volumeadv.php:212 templates/measurement/wall.php:178
+#: templates/measurement/wall.php:187
+msgid "Room wall Width input field label to display on the frontend"
+msgstr ""
+"Étiquette du champ de saisie « Largeur du mur de la pièce » à afficher sur "
+"l'interface utilisateur"
+
+#: templates/measurement/area-fieldlw.php:186
+#: templates/measurement/area-box-fields.php:136
+#: templates/measurement/volumeadv.php:146 templates/measurement/wall.php:185
+msgid "Width Units"
+msgstr "Unités de largeur"
+
+#: templates/measurement/area-box-fields.php:14
+msgid "Per Sq-ft/Sq-m Price"
+msgstr "Prix par pied carré/mètre carré"
+
+#: templates/measurement/area-box-fields.php:15
+msgid "Enter per sq-ft/sq-m price of a tile box"
+msgstr "Saisissez le prix au pied carré/mètre carré d'une boîte de carreaux"
+
+#: templates/measurement/area-box-fields.php:28
+msgid "Area Covered by box"
+msgstr "Surface couverte par le rectangle"
+
+#: templates/measurement/area-box-fields.php:29
+msgid "Enter a total area Covered by box in sq-ft/sq-m"
+msgstr ""
+"Saisissez la superficie totale couverte par le rectangle en pieds carrés/m²."
+
+#: templates/measurement/area-box-fields.php:81
+msgid "sq. m."
+msgstr "m²"
+
+#: templates/measurement/volume-fields.php:13
+msgid "Volume Pricing Label"
+msgstr "Étiquette de tarification en fonction du volume"
+
+#: templates/measurement/volume-fields.php:36
+msgid "Volume Label"
+msgstr "Étiquette de volume"
+
+#: templates/measurement/volume-fields.php:38
+msgid "Volume input field label to display on the frontend"
+msgstr ""
+"Étiquette du champ de saisie du volume à afficher sur l'interface utilisateur"
+
+#: templates/measurement/volume-fields.php:88
+msgid "Volume Input Unit"
+msgstr "Unité d'entrée de volume"
+
+#: templates/measurement/volume-fields.php:93
+msgid "ml"
+msgstr "ml"
+
+#: templates/measurement/volume-fields.php:94
+msgid "l"
+msgstr "l"
+
+#: templates/measurement/volume-fields.php:95
+msgid "cu m"
+msgstr "cum m"
+
+#: templates/measurement/volume-fields.php:96
+msgid "cup"
+msgstr "tasse"
+
+#: templates/measurement/volume-fields.php:97
+msgid "pt"
+msgstr "pt"
+
+#: templates/measurement/volume-fields.php:98
+msgid "qt"
+msgstr "qt"
+
+#: templates/measurement/volume-fields.php:99
+msgid "gal"
+msgstr "fille"
+
+#: templates/measurement/volume-fields.php:100
+msgid "fl. oz."
+msgstr "fl. oz."
+
+#: templates/measurement/volume-fields.php:101
+msgid "cu. in."
+msgstr "pouces cubes"
+
+#: templates/measurement/volume-fields.php:102
+msgid "cu. ft."
+msgstr "pi³"
+
+#: templates/measurement/volume-fields.php:103
+#: templates/measurement/volumeadv.php:50
+msgid "cu. yd."
+msgstr "cu. yd."
+
+#: templates/measurement/volume-fields.php:112
+msgid ""
+"Allow cubic inch measurements with selectable fractions (e.g., 25 + 1/2)."
+msgstr ""
+"Autoriser les mesures en pouces cubes avec des fractions sélectionnables "
+"(par exemple, 25 + 1/2)."
+
+#: templates/measurement/volumeadv.php:38
+msgid "Wall input field label to display on the frontend"
+msgstr ""
+"Étiquette du champ de saisie mural à afficher sur l'interface utilisateur"
+
+#: templates/measurement/volumeadv.php:201
+msgid "Height Label"
+msgstr "Étiquette de hauteur"
+
+#: templates/measurement/volumeadv.php:210
+msgid "Height Units"
+msgstr "Unités de hauteur"
+
+#: templates/measurement/area-fields.php:13
+msgid "Area Pricing Label"
+msgstr "Étiquette de prix par zone"
+
+#: templates/measurement/area-fields.php:36
+msgid "Area Label"
+msgstr "Étiquette de zone"
+
+#: templates/measurement/area-fields.php:90
+msgid "Area  Input Unit"
+msgstr "Unité d'entrée de zone"
+
+#: templates/measurement/area-fields.php:112
+msgid ""
+"Allow square inch measurements with selectable fractions (e.g., 25 + 1/2)."
+msgstr ""
+"Autoriser les mesures en pouces carrés avec des fractions sélectionnables "
+"(par exemple, 25 + 1/2)."
+
+#: templates/measurement/area-fields.php:142
+msgid "Area Output Unit"
+msgstr "Unité de production de surface"
+
+#: templates/measurement/weight-fields.php:12
+msgid "Weight Pricing Label"
+msgstr "Étiquette de prix au poids"
+
+#: templates/measurement/weight-fields.php:35
+msgid "Weight Label"
+msgstr "Étiquette de poids"
+
+#: templates/measurement/weight-fields.php:37
+msgid "Weight input field label to display on the frontend"
+msgstr ""
+"Étiquette du champ de saisie du poids à afficher sur l'interface utilisateur"
+
+#: templates/measurement/weight-fields.php:90
+msgid "Weight Input Unit"
+msgstr "Unité de poids d'entrée"
+
+#: templates/measurement/weight-fields.php:95
+#: templates/measurement/weight-fields.php:126
+msgid "g"
+msgstr "g"
+
+#: templates/measurement/weight-fields.php:96
+#: templates/measurement/weight-fields.php:127
+msgid "kg"
+msgstr "kg"
+
+#: templates/measurement/weight-fields.php:97
+#: templates/measurement/weight-fields.php:128
+msgid "mg"
+msgstr "mg"
+
+#: templates/measurement/weight-fields.php:98
+#: templates/measurement/weight-fields.php:129
+msgid "oz"
+msgstr "oz"
+
+#: templates/measurement/weight-fields.php:99
+#: templates/measurement/weight-fields.php:130
+msgid "lb"
+msgstr "kg"
+
+#: templates/measurement/weight-fields.php:100
+#: templates/measurement/weight-fields.php:131
+msgid "t"
+msgstr "t"
+
+#: templates/measurement/weight-fields.php:121
+msgid "Weight Output Unit"
+msgstr "Unité de poids de sortie"
+
+#: templates/measurement/incremental_length.php:14
+msgid "Incremental Length Label"
+msgstr "Étiquette de longueur incrémentale"
+
+#: templates/measurement/incremental_length.php:16
+msgid "Incremental length input field label to display on the frontend"
+msgstr ""
+"Étiquette du champ de saisie de longueur incrémentale à afficher sur "
+"l'interface utilisateur"
+
+#: templates/measurement/incremental_length.php:25
+msgid "Incremental Value"
+msgstr "Valeur incrémentale"
+
+#: templates/measurement/incremental_length.php:27
+msgid ""
+"Set the Incremental value to the number of times you need to increment the "
+"input unit on the frontend"
+msgstr ""
+"Définissez la valeur d'incrémentation sur le nombre de fois où vous devez "
+"incrémenter l'unité d'entrée sur l'interface utilisateur."
+
+#: templates/measurement/incremental_length.php:55
+msgid "Incremental Length Input Unit"
+msgstr "Unité d'entrée de longueur incrémentale"
+
+#: templates/measurement/incremental_length.php:82
+msgid "Incremental Length Output Unit"
+msgstr "Unité de sortie de longueur incrémentale"
+
+#. Name of the plugin
+msgid "Measurement Price & Cost Calculator for WooCommerce"
+msgstr "Calculateur de prix et de coûts de mesure pour WooCommerce"
+
+#. Description of the plugin
+msgid "For the purpose of calculating price based on customer measurements."
+msgstr "Afin de calculer le prix en fonction des mensurations du client."
+
+#. URI of the plugin
+msgid "http://extendons.com"
+msgstr "http://extendons.com"
+
+#. Author of the plugin
+msgid "Extendons"
+msgstr "Extensions"
+
+#. Author URI of the plugin
+msgid "http://extendons.com/"
+msgstr "http://extendons.com/"

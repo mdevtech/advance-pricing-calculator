@@ -1,0 +1,90 @@
+{
+	"name": "wpdesk/flexible-quantity-measurement-price-calculator-for-woocommerce",
+	"description": "Flexible Quantity Free",
+	"authors": [
+		{
+			"name": "Piotr Potrebka",
+			"email": "piotr.potrebka@wpdesk.pl"
+		}
+	],
+	"autoload": {
+		"psr-4": {
+			"WPDesk\\FlexibleQuantityFree\\": "src/"
+		},
+		"classmap": [
+			"vendor_prefixed"
+		]
+	},
+	"autoload-dev": {
+		"classmap": [
+			"tests/unit",
+			"tests/integration"
+		]
+	},
+	"config": {
+		"sort-packages": true,
+		"platform": {
+			"php": "7.4.33"
+		},
+		"allow-plugins": {
+			"cweagans/composer-patches": true,
+			"kylekatarnls/update-helper": true,
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"wpdesk/wp-codeception": true,
+			"wpdesk/wp-wpdesk-composer": true,
+			"wpdesk/wp-logs": true
+		},
+		"platform-check": false,
+		"gitlab-domains": [
+			"gitlab.wpdesk.dev"
+		]
+	},
+	"prefer-stable": true,
+	"minimum-stability": "stable",
+	"require": {
+		"php": ">=7.4",
+		"ext-zip": "*",
+		"psr/container": "^1.0",
+		"psr/log": "^1.0.1",
+		"wpdesk/wp-wpdesk-helper-override": "^1.1.0"
+	},
+	"require-dev": {
+		"10up/wp_mock": "*",
+		"monolog/monolog": "*",
+		"phpunit/phpunit": "^9",
+		"wpdesk/flexible-quantity-core": "^2.4",
+		"wpdesk/ltv-dashboard-widget": "^1",
+		"wpdesk/wp-codeception": "^3",
+		"wpdesk/wp-logs": "^1",
+		"wpdesk/wp-plugin-flow-free": "*",
+		"wpdesk/wp-plugin-update-reminder": "^1.0",
+		"wpdesk/wp-wpdesk-composer": "^3.0"
+	},
+	"extra": {
+		"text-domain": "flexible-quantity-measurement-price-calculator-for-woocommerce",
+		"translations-folder": "lang",
+		"translation-file-headers": {
+			"Project-Id-Version": "Flexible Quantity - Measurement Price Calculator for WooCommerce",
+			"Last-Translator": "Marcin Kolanko <marcin@wpdesk.net>",
+			"X-Poedit-WPHeader": "flexible-quantity-measurement-price-calculator-for-woocommerce.php"
+		},
+		"po-files": {
+			"pl_PL": "pl_PL.po"
+		}
+	},
+	"scripts": {
+		"test": "echo composer is alive",
+		"phpcs": "phpcs",
+		"phpunit-unit": "phpunit --configuration phpunit-unit.xml --coverage-text --colors=never",
+		"phpunit-integration": "phpunit --configuration phpunit-integration.xml --coverage-text --colors=never",
+		"docs": "apigen generate"
+	},
+	"repositories": {
+		"wpdesk": {
+			"type": "composer",
+			"url": "https://gitlab.wpdesk.dev/api/v4/group/wpdesk/-/packages/composer/"
+		}
+	},
+	"version": "2.4.2",
+	"type": "wordpress-plugin"
+}

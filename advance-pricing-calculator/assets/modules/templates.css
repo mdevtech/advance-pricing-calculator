@@ -1,0 +1,702 @@
+/* Calculator templates, import / export and setup checklist (admin). */
+
+/* ---------- Templates screen ---------- */
+.apc-tpl__intro {
+	margin: 8px 0 16px;
+	font-size: 14px;
+	color: #50575e;
+}
+
+.apc-tpl__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 0 0 8px;
+}
+
+.apc-tpl__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	flex: 1 1 480px;
+}
+
+.apc-tpl__filters .button {
+	margin: 0;
+}
+
+.apc-tpl__search {
+	flex: 0 1 280px;
+}
+
+.apc-tpl__search-input {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+}
+
+.apc-tpl__count {
+	margin: 4px 0 12px;
+	color: #50575e;
+}
+
+.apc-tpl__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+}
+
+@media screen and (max-width: 1279px) {
+	.apc-tpl__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media screen and (max-width: 1023px) {
+	.apc-tpl__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.apc-tpl__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.apc-tpl__search {
+		flex: 1 1 100%;
+	}
+}
+
+.apc-tpl-card {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.apc-tpl-card[hidden] {
+	display: none;
+}
+
+.apc-tpl-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.apc-tpl-card__icon {
+	width: 32px;
+	height: 32px;
+	font-size: 32px;
+	color: #50575e;
+}
+
+.apc-tpl-card__badge {
+	font-size: 12px;
+	line-height: 1.5;
+	color: #50575e;
+}
+
+
+.apc-tpl-card__name {
+	margin: 0 0 4px;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.apc-tpl-card__desc {
+	margin: 0 0 8px;
+	font-size: 13px;
+	color: #50575e;
+}
+
+.apc-tpl-card__formula {
+	display: block;
+	margin: 0 0 12px;
+	padding: 0;
+	background: none;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #646970;
+	overflow-wrap: anywhere;
+}
+
+.apc-tpl-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: auto;
+}
+
+.apc-tpl-card__actions .button,
+.apc-tpl__use {
+	margin: 0;
+}
+
+.apc-tpl__empty {
+	margin: 16px 0;
+	font-size: 14px;
+}
+
+/* ---------- Preview dialog ---------- */
+.apc-tpl-modal {
+	width: calc(100% - 32px);
+	max-width: 760px;
+	max-height: calc(100vh - 64px);
+	padding: 0;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+	color: #1d2327;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.apc-tpl-modal[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.apc-tpl-modal::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.apc-tpl-modal__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 12px 16px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.apc-tpl-modal__title {
+	margin: 0;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+.apc-tpl-modal__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: #50575e;
+	cursor: pointer;
+}
+
+.apc-tpl-modal__close:hover {
+	color: #135e96;
+}
+
+.apc-tpl-modal__close:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 0;
+	box-shadow: none;
+}
+
+.apc-tpl-modal__close .dashicons {
+	width: 24px;
+	height: 24px;
+	font-size: 24px;
+}
+
+.apc-tpl-modal__body {
+	flex: 1 1 auto;
+	padding: 4px 16px 16px;
+	overflow-y: auto;
+}
+
+.apc-tpl-modal__body h3 {
+	margin: 16px 0 8px;
+	font-size: 14px;
+}
+
+.apc-tpl-modal__desc {
+	margin: 12px 0 0;
+	color: #50575e;
+}
+
+.apc-tpl-modal__table {
+	overflow-x: auto;
+}
+
+.apc-tpl-modal__table td,
+.apc-tpl-modal__table th {
+	overflow-wrap: anywhere;
+}
+
+.apc-tpl-modal__formula {
+	display: inline-block;
+	overflow-wrap: anywhere;
+}
+
+.apc-tpl-modal__sample {
+	margin: 0 0 4px;
+	color: #50575e;
+}
+
+.apc-tpl-modal__result {
+	margin: 0;
+	font-size: 14px;
+}
+
+.apc-tpl-modal__footer {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 12px 16px;
+	border-top: 1px solid #dcdcde;
+	background: #f6f7f7;
+}
+
+/* ---------- Import / Export ---------- */
+.apc-io__box {
+	max-width: 760px;
+	margin: 16px 0;
+	padding: 4px 16px 8px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.apc-io__box h2 {
+	font-size: 14px;
+}
+
+.apc-io__form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 0 0 12px;
+}
+
+.apc-io__form input[type="file"] {
+	max-width: 100%;
+}
+
+.apc-io__result ul {
+	margin: 0 0 8px;
+	padding-inline-start: 18px;
+	list-style: disc;
+}
+
+/* ---------- Setup checklist (Calculators list) ---------- */
+.apc-checklist {
+	margin: 12px 0 8px;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.apc-checklist__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 16px;
+}
+
+.apc-checklist__title {
+	margin: 0;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.apc-checklist__count {
+	color: #50575e;
+}
+
+.apc-checklist__dismiss {
+	margin-inline-start: auto;
+}
+
+.apc-checklist__bar {
+	height: 4px;
+	margin: 10px 0 8px;
+	background: #dcdcde;
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.apc-checklist__bar span {
+	display: block;
+	height: 100%;
+	background: #2271b1;
+}
+
+.apc-checklist__steps {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.apc-checklist__step {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	padding: 6px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.apc-checklist__step:first-child {
+	border-top: 0;
+}
+
+.apc-checklist__mark {
+	flex: 0 0 20px;
+	color: #a7aaad;
+}
+
+.apc-checklist__step.is-done .apc-checklist__mark {
+	color: #00a32a;
+}
+
+.apc-checklist__step.is-done .apc-checklist__label {
+	color: #50575e;
+}
+
+.apc-checklist__text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.apc-checklist__label {
+	display: block;
+}
+
+.apc-checklist__hint {
+	display: block;
+	font-size: 12px;
+	color: #646970;
+}
+
+.apc-checklist__go {
+	flex: 0 0 auto;
+}
+
+.apc-checklist__go::after {
+	content: "\2192";
+	display: inline-block;
+	margin-inline-start: 4px;
+	text-decoration: none;
+}
+
+.rtl .apc-checklist__go::after {
+	content: "\2190";
+}
+
+/* Editor side box "Setup progress". */
+.apc-checklist--box {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+}
+
+.apc-checklist--box .apc-checklist__count {
+	margin: 0;
+}
+
+.apc-checklist--box .apc-checklist__step {
+	gap: 6px;
+}
+
+/* Image cards: photo background, name centred, details + actions slide in on hover / focus. */
+.apc-tpl-card--image {
+	position: relative;
+	justify-content: center;
+	height: 260px;
+	padding: 0;
+	overflow: hidden;
+	color: #fff;
+	background: #1d2327;
+	border-color: #1d2327;
+	border-radius: 4px;
+	isolation: isolate;
+}
+
+.apc-tpl-card--image .apc-tpl-card__bg {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.4s ease;
+}
+
+.apc-tpl-card--image::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, rgba(16, 20, 24, 0.35) 0%, rgba(16, 20, 24, 0.6) 100%);
+	transition: background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.apc-tpl-card--image .apc-tpl-card__badge {
+	position: absolute;
+	top: 12px;
+	inset-inline-start: 12px;
+	padding: 2px 8px;
+	font-weight: 600;
+	color: #1d2327;
+	background: rgba(255, 255, 255, 0.92);
+	border-radius: 4px;
+}
+
+.apc-tpl-card--image .apc-tpl-card__body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	height: 100%;
+	padding: 40px 20px 16px;
+	text-align: center;
+}
+
+.apc-tpl-card--image .apc-tpl-card__name {
+	margin: 0;
+	font-size: 18px;
+	line-height: 1.35;
+	color: #fff;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.apc-tpl-card--image .apc-tpl-card__more {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transform: translateY(8px);
+	transition: grid-template-rows 0.3s ease, opacity 0.25s ease, transform 0.3s ease;
+}
+
+.apc-tpl-card--image .apc-tpl-card__more > * {
+	min-height: 0;
+}
+
+.apc-tpl-card--image .apc-tpl-card__more-inner,
+.apc-tpl-card--image .apc-tpl-card__more {
+	overflow: hidden;
+}
+
+.apc-tpl-card--image .apc-tpl-card__desc {
+	margin: 10px 0 0;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.apc-tpl-card--image .apc-tpl-card__formula {
+	display: block;
+	margin: 10px 0 0;
+	padding: 6px 8px;
+	color: #fff;
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 4px;
+	white-space: normal;
+	word-break: break-word;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.apc-tpl-card--image .apc-tpl-card__desc {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.apc-tpl-card--image .apc-tpl-card__preview.button {
+	color: #fff;
+	background: transparent;
+	border-color: rgba(255, 255, 255, 0.85);
+}
+
+.apc-tpl-card--image .apc-tpl-card__preview.button:hover,
+.apc-tpl-card--image .apc-tpl-card__preview.button:focus {
+	color: #1d2327;
+	background: #fff;
+	border-color: #fff;
+}
+
+.apc-tpl-card--image .apc-tpl-card__actions {
+	justify-content: center;
+	margin-top: 14px;
+}
+
+.apc-tpl-card--image:hover .apc-tpl-card__bg,
+.apc-tpl-card--image:focus-within .apc-tpl-card__bg {
+	transform: scale(1.06);
+}
+
+.apc-tpl-card--image:hover::after,
+.apc-tpl-card--image:focus-within::after {
+	background: rgba(16, 20, 24, 0.82);
+}
+
+.apc-tpl-card--image:hover .apc-tpl-card__more,
+.apc-tpl-card--image:focus-within .apc-tpl-card__more {
+	grid-template-rows: 1fr;
+	opacity: 1;
+	transform: none;
+}
+
+/* Touch screens have no hover: keep the details visible. */
+@media (hover: none) {
+	.apc-tpl-card--image {
+		height: auto;
+		min-height: 260px;
+	}
+
+	.apc-tpl-card--image::after {
+		background: rgba(16, 20, 24, 0.72);
+	}
+
+	.apc-tpl-card--image .apc-tpl-card__more {
+		grid-template-rows: 1fr;
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.apc-tpl-card--image .apc-tpl-card__bg,
+	.apc-tpl-card--image::after,
+	.apc-tpl-card--image .apc-tpl-card__more {
+		transition: none;
+	}
+}
+
+/* Live preview in the template dialog. */
+.apc-tpl-live {
+	margin: 12px 0 16px;
+	padding: 16px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.apc-tpl-live__title {
+	margin: 0 0 2px;
+}
+
+.apc-tpl-live__hint {
+	margin: 0 0 12px;
+	color: #50575e;
+}
+
+.apc-tpl-live__fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px 16px;
+}
+
+.apc-tpl-live__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+}
+
+.apc-tpl-live__field[hidden] {
+	display: none;
+}
+
+.apc-tpl-live__field > label {
+	font-weight: 600;
+}
+
+.apc-tpl-live__field input[type="number"],
+.apc-tpl-live__field select {
+	width: 100%;
+	max-width: none;
+}
+
+.apc-tpl-live__field--checkbox {
+	justify-content: flex-end;
+}
+
+.apc-tpl-live__field--checkbox label {
+	font-weight: 400;
+}
+
+.apc-tpl-live__total {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid #dcdcde;
+}
+
+.apc-tpl-live__price {
+	font-size: 24px;
+	line-height: 1.2;
+	color: #1d2327;
+	border-radius: 4px;
+}
+
+.apc-tpl-live__price.is-updated {
+	animation: apc-tpl-flash 0.6s ease;
+}
+
+@keyframes apc-tpl-flash {
+	from {
+		background-color: #f0f6fc;
+	}
+
+	to {
+		background-color: transparent;
+	}
+}
+
+.apc-tpl-live__error {
+	margin: 6px 0 0;
+	color: #b32d2e;
+}
+
+.apc-tpl-live__error:empty {
+	display: none;
+}
+
+.apc-tpl-modal__details {
+	margin-top: 8px;
+}
+
+.apc-tpl-modal__details > summary {
+	cursor: pointer;
+	font-weight: 600;
+	padding: 6px 0;
+}
+
+@media screen and (max-width: 600px) {
+	.apc-tpl-live__fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.apc-tpl-live__price.is-updated {
+		animation: none;
+	}
+}

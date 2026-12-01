@@ -1,0 +1,254 @@
+/* Formula calculator (FEAT-01) - product page. Inherits theme fonts, inputs and colours. */
+.apc-calculator {
+	--apc-border: rgba(127, 127, 127, 0.28);
+	--apc-error: #b32d2e;
+	box-sizing: border-box;
+	clear: both;
+	width: 100%;
+	margin: 0 0 1.25em;
+	padding: 16px;
+	border: 1px solid var(--apc-border);
+	border-radius: 4px;
+	line-height: 1.4;
+	container-type: inline-size;
+}
+
+.apc-calculator *,
+.apc-calculator *::before,
+.apc-calculator *::after {
+	box-sizing: border-box;
+}
+
+.apc-calculator__fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 16px;
+	margin: 0 0 16px;
+}
+
+.apc-calculator--single .apc-calculator__fields {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.apc-field {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+}
+
+.apc-field--slider,
+.apc-field--checkbox:only-child {
+	grid-column: 1 / -1;
+}
+
+.apc-field--checkbox {
+	justify-content: flex-end;
+}
+
+.apc-calculator .apc-field__label {
+	display: block;
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.3;
+	opacity: 0.78;
+}
+
+.apc-field__req {
+	color: var(--apc-error);
+}
+
+.apc-calculator .apc-field select,
+.apc-calculator .apc-input input {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	min-height: 2.6em;
+	margin: 0;
+	border-radius: 4px;
+	font: inherit;
+}
+
+.apc-input {
+	position: relative;
+	display: block;
+	width: 100%;
+}
+
+.apc-input--unit input {
+	padding-inline-end: calc(var(--apc-unit-ch, 2) * 1ch + 1.5em);
+}
+
+.apc-input__unit {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	display: flex;
+	align-items: center;
+	padding-inline: 0 12px;
+	font-size: 0.875em;
+	line-height: 1;
+	white-space: nowrap;
+	opacity: 0.65;
+	pointer-events: none;
+}
+
+/* Spin buttons would collide with the unit suffix; arrow keys still change the value. */
+.apc-calculator input[type="number"] {
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+
+.apc-calculator input[type="number"]::-webkit-inner-spin-button,
+.apc-calculator input[type="number"]::-webkit-outer-spin-button {
+	margin: 0;
+	-webkit-appearance: none;
+}
+
+.apc-calculator [aria-invalid="true"] {
+	outline: 1px solid var(--apc-error);
+	outline-offset: -1px;
+}
+
+.apc-calculator input:focus-visible,
+.apc-calculator select:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 1px;
+}
+
+.apc-calculator [aria-invalid="true"]:focus-visible {
+	outline: 2px solid var(--apc-error);
+	outline-offset: 1px;
+}
+
+/* Slider: range + number box side by side. */
+.apc-field__slider {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(7.5em, 32%);
+	gap: 16px;
+	align-items: start;
+}
+
+.apc-field__range {
+	min-width: 0;
+	padding-top: 0.55em;
+}
+
+.apc-calculator .apc-range {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	accent-color: currentColor;
+	background: transparent;
+	box-shadow: none;
+}
+
+.apc-field__ends {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 4px;
+	font-size: 12px;
+	opacity: 0.65;
+}
+
+/* Checkbox. */
+.apc-calculator .apc-field__check {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 2.6em;
+	margin: 0;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.apc-calculator .apc-field__check input {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+}
+
+/* Total. */
+.apc-calculator__total {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	padding-top: 14px;
+	border-top: 1px solid var(--apc-border);
+}
+
+.apc-calculator__fields:empty + .apc-calculator__total {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.apc-calculator__total-label {
+	min-width: 0;
+	font-size: 15px;
+}
+
+.apc-calculator__total-price {
+	flex: none;
+	font-size: 1.375em;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.apc-calculator--invalid .apc-calculator__total-price {
+	opacity: 0.55;
+}
+
+.apc-calculator__error {
+	margin: 10px 0 0;
+	padding: 0;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--apc-error);
+}
+
+.apc-calculator__error[hidden] {
+	display: none;
+}
+
+.single_add_to_cart_button.apc-disabled,
+.single_add_to_cart_button.apc-disabled:hover {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+/* Narrow product columns (e.g. tablet with sidebar): stack the slider. */
+@container (max-width: 360px) {
+	.apc-field__slider {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 10px;
+	}
+}
+
+.apc-calculator .apc-field select {
+	padding-block: 0.5em;
+	padding-inline: 0.75em 0.5em;
+	cursor: pointer;
+}
+
+@media (max-width: 480px) {
+	.apc-calculator {
+		padding: 14px;
+	}
+
+	.apc-calculator__fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.apc-field__slider {
+		grid-template-columns: minmax(0, 1fr) minmax(6.5em, 38%);
+		gap: 12px;
+	}
+}

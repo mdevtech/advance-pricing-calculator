@@ -1,0 +1,94 @@
+/**
+ * PriceWise Calculator Pro - WooCommerce Admin Styles
+ * 
+ * Table of Contents:
+ * 1. Product Data Panel Layout
+ * 2. Calculator Info Box Styling
+ * 3. Form Field Adjustments
+ * 4. Select Dropdown Styling
+ */
+
+/* ========================================
+   1. Product Data Panel Layout
+   ======================================== */
+
+
+   
+#pwcp_calculator_product_data .options_group {
+    padding: 12px;
+}
+
+#pwcp_assigned_calculators {
+    width: 50%;
+    min-height: 100px;
+}
+
+/* ========================================
+   2. Calculator Info Box Styling
+   ======================================== */
+
+.pwcp-calculator-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.pwcp-calculator-info h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #333;
+}
+
+.pwcp-calculator-info p {
+    margin: 8px 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pwcp-calculator-info ol {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.pwcp-calculator-info li {
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.pwcp-calculator-info strong {
+    color: #2271b1;
+}
+
+.pwcp-calculator-info em {
+    color: #666;
+}
+
+/* ========================================
+   3. Form Field Adjustments
+   ======================================== */
+
+.pwcp-calculator-description {
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+
+.pwcp-calculator-description .description {
+    display: block;
+    margin-left: 0;
+    font-style: italic;
+}
+
+/* ========================================
+   4. Select Dropdown Styling
+   ======================================== */
+
+.wc-enhanced-select {
+    max-width: 100%;
+}
+
+#pwcp_calculator_product_data .form-field label {
+    font-weight: 600;
+}

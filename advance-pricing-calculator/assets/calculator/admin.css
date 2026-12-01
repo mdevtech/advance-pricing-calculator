@@ -1,0 +1,491 @@
+/* Calculator admin (post type apc_calculator) and the product "Price calculator" field. WP-admin native look. */
+
+/* ---------- List screen ---------- */
+.post-type-apc_calculator .wp-list-table .column-apc_fields,
+.post-type-apc_calculator .wp-list-table .column-apc_products {
+	width: 5.5em;
+}
+.post-type-apc_calculator .wp-list-table .column-apc_formula {
+	width: 24%;
+}
+.post-type-apc_calculator .wp-list-table .column-title {
+	width: 18%;
+}
+.apc-list-formula {
+	display: inline-block;
+	max-width: 100%;
+	padding: 2px 6px;
+	border-radius: 3px;
+	font-size: 12px;
+	line-height: 1.6;
+	white-space: normal;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+/* ---------- Editor: common ---------- */
+.apc-box-intro {
+	margin: 4px 0 12px;
+	color: #50575e;
+}
+.apc-notice ul {
+	margin: 0 0 8px 1.5em;
+	list-style: disc;
+}
+.apc-notice,
+.apc-notice p,
+.apc-notice li {
+	text-align: left;
+}
+
+.apc-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+	gap: 12px 16px;
+}
+.apc-grid--settings {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+}
+.apc-cell {
+	min-width: 0;
+}
+.apc-cell__label {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 20px;
+	margin-bottom: 4px;
+	font-weight: 600;
+	color: #1d2327;
+}
+.apc-cell__label label {
+	font-weight: 600;
+}
+.apc-cell .apc-input,
+.apc-options .apc-input {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	box-sizing: border-box;
+}
+.apc-cell select.apc-input {
+	max-width: 100%;
+}
+.apc-cell--check {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+.apc-cell--check > .apc-check,
+.apc-cell--check > .woocommerce-help-tip {
+	display: inline-flex;
+}
+.apc-grid--settings .apc-cell--check {
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	align-self: end;
+	gap: 4px;
+	min-height: 40px;
+}
+.apc-check {
+	align-items: center;
+	gap: 6px;
+	min-height: 40px;
+	font-weight: 400;
+}
+.apc-check input[type="checkbox"] {
+	margin: 0;
+}
+.apc-input.apc-invalid,
+.apc-input.apc-invalid:focus {
+	border-color: #d63638;
+}
+.apc-input.apc-invalid:focus {
+	box-shadow: 0 0 0 1px #d63638;
+}
+.apc-field-error {
+	display: block;
+	margin-top: 4px;
+	color: #d63638;
+	font-size: 12px;
+	line-height: 1.4;
+}
+.apc-field-error:empty {
+	display: none;
+}
+.apc-cell .woocommerce-help-tip {
+	margin: 0;
+	font-size: 1.1em;
+}
+
+/* ---------- Fields box ---------- */
+.apc-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.apc-field {
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+.apc-field__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border-bottom: 1px solid #dcdcde;
+	border-radius: 4px 4px 0 0;
+	background: #f6f7f7;
+	cursor: move;
+}
+.apc-field__handle {
+	color: #787c82;
+}
+.apc-field__summary {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: move;
+}
+.apc-field__title {
+	font-weight: 600;
+	color: #1d2327;
+}
+.apc-field__name {
+	padding: 1px 5px;
+	border-radius: 3px;
+	font-size: 12px;
+}
+.apc-field__type {
+	color: #646970;
+}
+.apc-field__tools {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: auto;
+	cursor: default;
+}
+.apc-field__body {
+	padding: 12px;
+}
+.apc-icon-button.button-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 4px;
+	color: #50575e;
+	text-decoration: none;
+}
+.apc-icon-button.button-link:hover {
+	color: #2271b1;
+	background: #f0f0f1;
+}
+.apc-icon-button.button-link:disabled,
+.apc-icon-button.button-link:disabled:hover {
+	color: #a7aaad;
+	background: none;
+	cursor: default;
+}
+.apc-remove-option.button-link:hover {
+	color: #d63638;
+}
+.apc-field__tools .apc-remove-field {
+	min-height: 32px;
+	padding: 0 6px;
+	text-decoration: none;
+}
+.apc-field__tools .apc-remove-field:hover {
+	text-decoration: underline;
+}
+.apc-field-placeholder {
+	min-height: 60px;
+	border: 1px dashed #8c8f94;
+	border-radius: 4px;
+	background: #f6f7f7;
+	visibility: visible !important;
+}
+.apc-fields .ui-sortable-helper {
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.apc-fields-empty {
+	margin: 0;
+	padding: 16px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 4px;
+	color: #50575e;
+	text-align: left;
+}
+.apc-fields-empty[hidden] {
+	display: none;
+}
+.apc-fields-actions {
+	margin: 12px 0 4px;
+}
+.apc-undo:empty {
+	display: none;
+}
+.apc-undo .notice.inline {
+	margin: 0 0 12px;
+}
+.apc-undo .notice p {
+	text-align: left;
+}
+.apc-undo__button.button-link {
+	vertical-align: baseline;
+}
+
+/* Dropdown options. */
+.apc-options {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+}
+.apc-options__title {
+	margin-bottom: 6px;
+	font-weight: 600;
+	color: #1d2327;
+}
+.apc-options__table {
+	max-width: 640px;
+	table-layout: fixed;
+}
+.apc-options__table th,
+.apc-options__table td {
+	padding: 6px 8px;
+	vertical-align: middle;
+}
+.apc-options__table th {
+	font-weight: 600;
+}
+.apc-options__table th .woocommerce-help-tip {
+	margin: 0 0 0 2px;
+}
+.apc-options__table .apc-options__actions {
+	width: 38px;
+	text-align: center;
+}
+.apc-options__table .apc-options__image {
+	width: 190px;
+	white-space: nowrap;
+}
+.apc-options__image .apc-swatch-thumb {
+	display: inline-block;
+	width: 40px;
+	height: 40px;
+	margin-right: 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	object-fit: cover;
+	vertical-align: middle;
+	background: #f6f7f7;
+	box-sizing: border-box;
+}
+.apc-options__image .button,
+.apc-options__image .apc-remove-image {
+	vertical-align: middle;
+}
+.apc-options__empty td {
+	color: #646970;
+}
+.apc-options__footer {
+	margin: 8px 0 0;
+}
+
+/* Show/hide conditions (GAP-09). */
+.apc-conditions__intro {
+	margin: 0 0 8px;
+}
+.apc-options .apc-conditions__match.apc-input {
+	width: auto;
+	max-width: 100%;
+	margin-left: 4px;
+}
+.apc-conditions .apc-conditions__error {
+	display: block;
+	margin: 6px 0 0;
+}
+.apc-conditions__none {
+	margin-left: 4px;
+}
+
+/* ---------- Formula box ---------- */
+.apc-formula-wrap {
+	margin: 4px 0 0;
+}
+.apc-formula {
+	font-family: Consolas, Monaco, monospace;
+	font-size: 14px;
+	line-height: 1.6;
+	resize: vertical;
+}
+.apc-formula-status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	min-height: 20px;
+	margin: 6px 0 10px;
+	color: #50575e;
+}
+.apc-formula-status.is-valid {
+	color: #007017;
+}
+.apc-formula-status.is-error {
+	color: #d63638;
+}
+.apc-formula-status .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+.apc-insert {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	margin-bottom: 8px;
+}
+.apc-insert__label {
+	font-weight: 600;
+	color: #1d2327;
+}
+.apc-insert__group {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.apc-insert__group + .apc-insert__group {
+	padding-left: 12px;
+	border-left: 1px solid #dcdcde;
+}
+.apc-chip.button-small {
+	margin: 0;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+}
+.apc-insert__empty {
+	align-self: center;
+}
+.apc-form-table {
+	margin-top: 4px;
+}
+.apc-form-table th {
+	width: 160px;
+}
+
+/* ---------- Test box ---------- */
+.apc-test-grid {
+	margin-bottom: 12px;
+}
+.apc-test-grid > .description {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+.apc-test-grid .apc-cell--check {
+	justify-content: flex-start;
+}
+.apc-test-result {
+	min-height: 20px;
+	margin: 0;
+	padding: 10px 12px;
+	border-left: 4px solid #72aee6;
+	background: #f6f7f7;
+	color: #1d2327;
+	overflow-wrap: anywhere;
+}
+.apc-test-result:empty {
+	display: none;
+}
+.apc-test-result.is-error {
+	border-left-color: #d63638;
+	color: #d63638;
+}
+.apc-test-result__label {
+	font-weight: 600;
+}
+.apc-test-result__expr {
+	padding: 0;
+	background: none;
+	font-size: 13px;
+}
+.apc-test-result__value {
+	font-size: 14px;
+}
+.apc-test-result__note {
+	color: #646970;
+}
+
+/* Keyboard focus. */
+.apc-field .button-link:focus-visible,
+.apc-undo__button.button-link:focus-visible,
+.apc-cell .woocommerce-help-tip:focus-visible,
+.apc-options .woocommerce-help-tip:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+	box-shadow: none;
+}
+
+/* ---------- Product edit screen ---------- */
+#woocommerce-product-data .apc-product-calculator__links {
+	margin-top: -6px;
+	padding-top: 0;
+}
+#woocommerce-product-data .apc-product-calculator__links a {
+	text-decoration: none;
+}
+#woocommerce-product-data .apc-product-calculator__links a:hover {
+	text-decoration: underline;
+}
+
+/* ---------- Small screens ---------- */
+@media screen and (max-width: 782px) {
+	.apc-grid {
+		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	}
+	.apc-icon-button.button-link,
+	.apc-field__tools .apc-remove-field {
+		min-width: 40px;
+		height: 40px;
+	}
+	.apc-form-table th {
+		width: auto;
+	}
+	.apc-form-table .regular-text {
+		width: 100%;
+	}
+}
+@media screen and (max-width: 480px) {
+	.apc-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+	.apc-cell--name,
+	.apc-field__body > .apc-grid:first-child > .apc-cell:first-child {
+		grid-column: 1 / -1;
+	}
+	.apc-field__summary {
+		flex-basis: calc(100% - 40px);
+		order: 0;
+	}
+	.apc-field__tools {
+		width: 100%;
+		justify-content: flex-end;
+		margin-left: 0;
+	}
+	.apc-insert__group + .apc-insert__group {
+		padding-left: 0;
+		border-left: 0;
+	}
+	.apc-options__table {
+		table-layout: auto;
+	}
+}
