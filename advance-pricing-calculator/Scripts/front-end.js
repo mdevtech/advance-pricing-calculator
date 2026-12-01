@@ -2028,13 +2028,10 @@ jQuery(function () {
                     if( box_required_are < total_area ) {
                         box_required_are = total_area;
                     } else if (box_required_are > total_area) {
-                        var reminder = box_required_are/total_area;
-                        rminde = reminder.toString().split(".")[0]; 
-                        var once = total_area * rminde;
-
-                        box_required_are = +once + +total_area;
-                        box_required_are = box_required_are.toFixed(2);
-                        
+                        // Round up to a whole box. An exact multiple must not add an extra box.
+                        var boxes = Math.ceil(box_required_are / total_area);
+                        box_required_are = boxes * total_area;
+                        box_required_are = (Math.round(box_required_are * 100) / 100).toFixed(2);
                     }
 
                     // get the totla box numbers
